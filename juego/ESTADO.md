@@ -10,10 +10,10 @@
 - Canon: Urdamar, panteón (aprobados por el autor el 8/12/2026), religión, mapa de Vastela con boceto.
 
 ## Siguiente
-- CP2: esperando el mapa ilustrado (brief en `diseno/brief-mapa.md`) y 2 o 3 imágenes de referencia del tono visual.
+- CP2 cumplido: mapa provisorio (`referencias/mapa-intento-04.jpg`) y referencia de estilo (`campanas/gotica/img/gotica-pnj-01.jpg`).
 - Regiones renombradas el 8/12 para evitar nombres genéricos; la geografía sigue los cuatro bordes de una tela.
 - Sesiones 8 a 11 (no dependen del mapa ilustrado): historia por eras, naciones, culturas.
 
 ## Pendiente del autor
-- Mapa ilustrado según `canon/mapa.md` y el boceto.
+- Mapa final con ilustrador, más adelante (brief y referencias listos).
 - Crear el repositorio privado `rpg-librojuego` y dar acceso a la app de Claude.

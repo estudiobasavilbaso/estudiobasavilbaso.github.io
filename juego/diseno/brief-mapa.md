@@ -96,8 +96,8 @@ Ver el texto vigente en el chat del 8/12/2026 y en `../referencias/prompt-mapa-v
 |---|---|---|
 | 1 | `../referencias/mapa-intento-01.png` | Rechazado: futurista (grilla, circuitos, cromo) |
 | 2 | `../referencias/mapa-intento-02.png` | Retro, pero genérico y dorado; sin jerarquía |
-| 3 | `../referencias/mapa-intento-03.png` | Mejor contraste y clima; candidato a mapa provisorio |
+| 3 | `../referencias/mapa-intento-03.png` | Mejor contraste y clima |
+| 4 | `../referencias/mapa-intento-04.jpg` | **Mapa provisorio del juego.** Respeta casi todo el canon (orillo con flecos, Bisagra con escalera, zurcido con parches, tela gastada visible, pueblos colgantes, luna cosida). Le falta clima ochentoso: sol sin rayas, paleta apagada |
 
-Correcciones pendientes para el mapa final (ilustrador): el Orillo al oeste no aparece; la Luna perdió la cicatriz cosida
-(la del intento 2 es la buena); falta Merced como gran puerto en la costa oeste; sobran los contornos dorados de las costas;
-el Mediodía necesita sus campos en rayos y la catedral brillante.
+Correcciones pendientes para el mapa final (ilustrador), sobre el intento 4: paleta más ochentosa (magenta y violeta, sol rayado);
+la Quemadura con forma de plancha; un solo gran puerto en la costa oeste (Merced); la cara colgante del pliegue con tierra invertida visible.
