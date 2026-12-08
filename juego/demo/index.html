@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Valdemora: demo</title>
+<meta name="claude:search" content="Demo jugable de un juego de rol de texto de fantasía oscura: el jugador elige una heroína, entra a un valle maldito cubierto de niebla y decide qué hacer con un señor inmortal que roba años de vida por amor. Estilo de tapa de fantasía de los años 80, con noche violeta, luna cosida y niebla. Librojuego, elige tu propia aventura, aventura de texto con tiradas de dados, trofeos y finales múltiples.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* VOICE occasion: un librojuego de terror gótico, íntimo y triste, con la noche como escenario
+   IDEA la tapa pintada de una novela de fantasía de los 80, abierta: a un lado la ilustración, al otro la página
+   PICTURE el retrato del villano y escenas pintadas en SVG del valle, el pueblo, el castillo y la torre, con la luna cosida
+   COLOUR noche índigo, violeta, magenta de atardecer, hueso para leer, ámbar para las ventanas
+   TYPE Cinzel cromada para títulos, Spectral para leer
+   LAYOUT laptop: ilustración fija a la izquierda, texto y opciones a la derecha; teléfono: banda de ilustración arriba, texto debajo */
+:root{color-scheme:dark;--bg:#0b0221;--bg2:#160733;--ink:#f2ede4;--suave:#c9bfd6;--mag:#ff2e97;--vio:#6b2fbf;--amb:#ffb347;--oro:#ffd319;--borde:rgba(255,46,151,.38)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Spectral,Georgia,serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+.cromo{background:linear-gradient(180deg,#fff 0%,#d9dde6 42%,#6d7486 50%,#eef0f5 64%,#9aa2b4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vista{display:none}
+.vista.on{display:block}
+.marco{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:100%}
+.arte{position:sticky;top:0;height:100svh;overflow:hidden;background:#05010f}
+.arte img,.arte svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.arte::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 70%,var(--bg));opacity:.9}
+.grano{position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:overlay;background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1px);background-size:3px 3px}
+.pagina{padding:clamp(24px,4vw,56px) max(4vw,16px) 64px;max-width:760px}
+.barra{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font:600 14px/1.3 Cinzel,serif;color:var(--suave);padding-bottom:14px;border-bottom:1px solid rgba(242,237,228,.12);margin-bottom:22px}
+.barra b{color:var(--ink);font-variant-numeric:tabular-nums}
+.barra .pg b{color:var(--mag)}
+.barra .sp{flex:1}
+.link{background:none;border:0;padding:6px 0;color:var(--suave);cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.link:hover{color:var(--ink)}
+.tirada{font-size:15px;color:var(--oro);background:rgba(255,211,25,.07);border-left:3px solid var(--oro);padding:8px 12px;margin:0 0 18px;font-variant-numeric:tabular-nums}
+.tirada.mal{color:#ff8aa8;background:rgba(255,46,151,.08);border-color:var(--mag)}
+#titulo{font-size:clamp(26px,3.2vw,36px);margin-bottom:14px}
+#texto p{margin:0 0 1em}
+#texto .dial{padding-left:1em;border-left:2px solid rgba(107,47,191,.7)}
+#opciones{display:grid;gap:10px;margin-top:26px}
+.op{display:block;width:100%;text-align:left;min-height:48px;padding:12px 16px;background:rgba(255,255,255,.035);border:1px solid var(--borde);border-radius:6px;cursor:pointer;line-height:1.4;transition:background .2s,border-color .2s,box-shadow .2s}
+.op:hover,.op:focus-visible{background:rgba(255,46,151,.1);border-color:var(--mag);box-shadow:0 0 18px rgba(255,46,151,.25);outline:none}
+.etq{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;font:600 12px/1.6 Cinzel,serif;vertical-align:2px;white-space:nowrap}
+.etq.ex{background:var(--vio);color:#fff}
+.etq.ti{background:rgba(255,211,25,.14);color:var(--oro)}
+/* inicio */
+.portada .pagina{max-width:820px}
+.logo{font-size:clamp(40px,6vw,72px);margin:6px 0 4px}
+.sub{font:600 clamp(18px,2.2vw,24px) Cinzel,serif;color:var(--mag);margin-bottom:18px}
+.intro{color:var(--suave);max-width:60ch}
+.heroes{display:grid;gap:12px;margin:24px 0}
+.heroe{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:start;width:100%;text-align:left;padding:16px;border:1px solid var(--borde);border-radius:8px;background:linear-gradient(135deg,rgba(107,47,191,.18),rgba(255,46,151,.06));cursor:pointer}
+.heroe:hover,.heroe:focus-visible{border-color:var(--mag);box-shadow:0 0 22px rgba(255,46,151,.28);outline:none}
+.heroe .ini{grid-row:span 2;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:800 22px Cinzel,serif;background:var(--bg2);border:1px solid var(--mag);color:var(--mag)}
+.heroe h3{font-size:20px}
+.heroe p{margin:0;font-size:15.5px;color:var(--suave)}
+.modo{font-size:15px;color:var(--suave);border-top:1px solid rgba(242,237,228,.12);padding-top:14px}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{min-height:44px;padding:10px 18px;border-radius:6px;border:1px solid var(--borde);background:rgba(255,255,255,.04);cursor:pointer;font:600 15px Cinzel,serif}
+.btn.pri{background:var(--mag);border-color:var(--mag);color:#1a0010}
+.btn:hover,.btn:focus-visible{box-shadow:0 0 18px rgba(255,46,151,.3);outline:none}
+/* fin */
+.trofeo{display:flex;gap:16px;align-items:center;padding:16px;border-radius:8px;background:linear-gradient(135deg,rgba(255,211,25,.12),rgba(107,47,191,.18));border:1px solid rgba(255,211,25,.4);margin:18px 0}
+.medalla{flex:none;width:64px;height:64px}
+.trofeo h3{font-size:20px;color:var(--oro)}
+.trofeo p{margin:2px 0 0;font-size:15px;color:var(--suave)}
+.cronica{font-size:17px;background:rgba(255,255,255,.03);border:1px solid rgba(242,237,228,.12);border-radius:8px;padding:18px 20px;margin:18px 0}
+.cronica h3{font-size:18px;margin-bottom:10px;color:var(--suave)}
+.epitafio{font-style:italic;color:var(--amb);font-size:19px;margin:14px 0 0}
+/* paneles */
+.capa{position:fixed;inset:0;background:rgba(5,1,15,.92);display:none;overflow:auto;z-index:10;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+.capa.on{display:block}
+.capa .caja{max-width:860px;margin:0 auto}
+.capa h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin:18px 0}
+.tr{display:flex;gap:12px;align-items:center;padding:12px;border-radius:8px;border:1px solid rgba(242,237,228,.12);background:rgba(255,255,255,.03)}
+.tr .medalla{width:44px;height:44px}
+.tr b{display:block;font:600 15px Cinzel,serif}
+.tr span{font-size:14px;color:var(--suave)}
+.tr.no{opacity:.45}
+.salon article{border-bottom:1px solid rgba(242,237,228,.12);padding:16px 0}
+.salon h3{font-size:19px}
+.salon .meta{font-size:14px;color:var(--suave);margin:2px 0 8px}
+.mapa{position:relative;margin-top:14px;border-radius:8px;overflow:hidden;border:1px solid var(--borde)}
+.mapa img{display:block;width:100%;height:auto}
+.pin{position:absolute;left:66%;top:26%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:2px solid var(--mag);box-shadow:0 0 0 6px rgba(255,46,151,.25),0 0 20px var(--mag)}
+.pinl{position:absolute;left:66%;top:26%;transform:translate(14px,-130%);font:700 15px Cinzel,serif;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000}
+.niebla{animation:deriva 26s ease-in-out infinite alternate}
+@keyframes deriva{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+@media (prefers-reduced-motion:reduce){.niebla{animation:none}.op,.heroe{transition:none}}
+@media (max-width:900px){.marco{grid-template-columns:minmax(0,1fr)}.arte{position:relative;height:38svh;min-height:230px}.arte::after{background:linear-gradient(180deg,transparent 60%,var(--bg))}.portada .arte{height:46svh}}
+</style>
+</head>
+<body>
+
+<section id="v-inicio" class="vista portada on">
+  <div class="marco">
+    <div class="arte"><img src="img/ilario.jpg" alt="Ilario Vant, Señor de la Demora, con armadura negra y la luna cosida detrás"><div class="grano"></div></div>
+    <div class="pagina">
+      <h1 class="logo cromo">Crónicas de Urdamar</h1>
+      <div class="sub">Valdemora · demo</div>
+      <p class="intro">En el valle de Valdemora todo llega tarde: las cartas, las estaciones, la muerte. Hace ciento treinta y cinco años que su señor, Ilario Vant, le cobra a cada casa un año de vida por invierno. Lo llaman el Novio. Nadie sabe para quién guarda esos años.</p>
+      <p class="intro">Elegí a tu heroína. Cada una ve caminos que las otras no ven.</p>
+      <div class="heroes" id="heroes"></div>
+      <p class="modo">Modo Leyenda: la partida se guarda sola en cada decisión y no se puede volver atrás. Si tu heroína muere, muere. Esta demo tiene 12 finales.</p>
+      <div class="acciones">
+        <button class="btn pri" id="b-seguir" hidden>Continuar la partida</button>
+        <button class="btn" id="b-trofeos">Trofeos</button>
+        <button class="btn" id="b-salon">Salón de los Héroes</button>
+        <button class="btn" id="b-mapa">Mapa de Vastela</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v-juego" class="vista">
+  <div class="marco">
+    <div class="arte" id="arte"></div>
+    <div class="pagina" id="pag">
+      <div class="barra" id="barra"></div>
+      <div id="tirada"></div>
+      <h2 id="titulo" class="cromo"></h2>
+      <div id="texto"></div>
+      <div id="opciones"></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-fin" class="vista">
+  <div class="marco">
+    <div class="arte" id="arte-fin"></div>
+    <div class="pagina">
+      <h2 id="fin-titulo" class="cromo" style="font-size:clamp(30px,4vw,46px);margin-bottom:12px"></h2>
+      <div id="fin-texto"></div>
+      <div id="fin-trofeos"></div>
+      <div class="cronica"><h3>Crónica de la heroína</h3><div id="fin-cronica"></div><p class="epitafio" id="fin-epitafio"></p></div>
+      <div class="acciones">
+        <button class="btn pri" id="b-otra">Jugar otra vez</button>
+        <button class="btn" id="b-trofeos2">Trofeos</button>
+        <button class="btn" id="b-salon2">Salón de los Héroes</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="capa" id="c-trofeos"><div class="caja"><h2 class="cromo">Trofeos</h2><p id="tr-cuenta" style="color:var(--suave)"></p><div class="lista" id="tr-lista"></div><button class="btn" data-cerrar>Cerrar</button></div></div>
+<div class="capa" id="c-salon"><div class="caja"><h2 class="cromo">Salón de los Héroes</h2><div class="salon" id="salon"></div><button class="btn" data-cerrar>Cerrar</button></div></div>
+<div class="capa" id="c-mapa"><div class="caja"><h2 class="cromo">Vastela</h2><p style="color:var(--suave);margin:0">Mapa provisorio. Valdemora está al noreste, al pie de la Columna, junto al Borde del mundo.</p><div class="mapa"><img src="img/mapa.jpg" alt="Mapa del continente de Vastela pintado sobre tela"><span class="pin"></span><span class="pinl">Valdemora</span></div><p><button class="btn" data-cerrar>Cerrar</button></p></div></div>
+
+<script>
+{
+const HAB={atl:'Atletismo',sig:'Sigilo',per:'Percepción',pers:'Persuasión',persp:'Perspicacia',eng:'Engaño',rel:'Religión',med:'Medicina'};
+const H={
+  tessa:{nombre:'Tessa Brun',desc:'Humana · Paladina del juramento de la Tijera',etq:'Paladina',pg:28,m:{atl:5,sig:-1,per:1,pers:3,persp:3,eng:0,rel:2,med:0},
+    res:'Ione Calvo, de la Tijera Silenciosa, te manda a buscar pruebas contra el hombre que fue su compañero de armas.'},
+  fina:{nombre:'Fina Polvo',desc:'Tinea · Pícara',etq:'Tinea',pg:20,m:{atl:0,sig:7,per:4,pers:1,persp:2,eng:5,rel:0,med:0},
+    res:'Gente polilla, liviana y temida. La Tasadora de Merced te pagó para robar un recuerdo del castillo.'},
+  ilda:{nombre:'Ilda Marrás',desc:'Devuelta · Clériga de Saelith',etq:'Devuelta',pg:24,m:{atl:1,sig:1,per:3,pers:4,persp:5,eng:0,rel:4,med:6},
+    res:'El mar te ahogó y te devolvió. Venís a contestar una carta que tardó treinta y ocho años en llegar.'}
+};
+const T={
+  cumplio:{n:'El huésped que cumplió',d:'Pagar un año por el invierno de Remanso.',r:'común'},
+  cortesia:{n:'Tres días de cortesía',d:'Irse del valle sin pedir ni dar nada.',r:'común'},
+  corte:{n:'Corte limpio',d:'Cortar la hebra de Liria con la Tijera.',r:'raro'},
+  misericordia:{n:'La última misericordia',d:'Ayudar a Liria a irse en paz.',r:'raro'},
+  novio:{n:'El Novio suelta la mano',d:'Lograr que Ilario escuche a Liria.',r:'legendario'},
+  polvo:{n:'Polvo de 912',d:'Sacar a Liria de la niebla.',r:'raro'},
+  robo:{n:'La Tasadora paga bien',d:'Robar el ovillo de Liria.',r:'épico'},
+  relojero:{n:'El relojero',d:'Sacar a Tobías del valle.',r:'épico'},
+  vecino:{n:'Vecino de la Demora',d:'Quedarse en Valdemora.',r:'raro'},
+  huesped:{n:'El huésped sagrado',d:'Romper la ley de Haldor en la mesa del Novio.',r:'muerte'},
+  caida:{n:'La niebla no tiene fondo',d:'Caer de la pared norte.',r:'muerte'},
+  arena:{n:'Arena hacia arriba',d:'Equivocarse con los relojes de la torre hasta el final.',r:'muerte'},
+  lovio:{n:'Lo vio venir',d:'Morir después de que te lo advirtieran.',r:'muerte'},
+  cerradura:{n:'La señora no cumple años',d:'Abrir la torre al primer intento.',r:'raro'},
+  sinsombra:{n:'Mensajera sin sombra',d:'Ser amable con Ama.',r:'común'},
+  evidencia:{n:'Con pruebas',d:'Ganarle una discusión a Ilario.',r:'épico'}
+};
+const FINALES={
+  cumplio:{t:'El huésped que cumplió',ep:'Pagó un año por cuarenta y no se lo contó a nadie.',cr:'Al tercer amanecer pagó lo que había prometido. Ese invierno, por primera vez en un siglo, Remanso no le dio nada al Novio.'},
+  cortesia:{t:'Tres días de cortesía',ep:'Cenó con el Novio y no le pidió nada.',cr:'Se fue del valle después de tres días de cortesía impecable. Remanso pagó el invierno, como siempre.'},
+  corte:{t:'Corte limpio',ep:'Cortó lo que debía cortarse.',cr:'Cortó la hebra de Liria con la Tijera de Morvath. El valle volvió a la hora del mundo, e Ilario Vant juró encontrarla.'},
+  misericordia:{t:'La última misericordia',ep:'Rezó con una muerta hasta que la muerta pudo irse.',cr:'Rezó con Liria la oración de los hospicios hasta que la hebra se aflojó sola. Ilario llegó tarde, y lo único que preguntó fue si ella había dicho algo.'},
+  novio:{t:'El Novio suelta la mano',ep:'Hizo que un inmortal escuchara.',cr:'Hizo que Ilario escuchara a su esposa. Él se descosió el anillo y la dejó ir. Al amanecer, en Remanso amaneció a la hora.'},
+  polvo:{t:'Polvo de 912',ep:'La sacó de la niebla y la niebla no la soltó.',cr:'Sacó a Liria del valle. Ciento treinta y cinco años le cayeron encima en el mojón. Desde entonces, el Novio tiene una sola cosa que hacer: buscarla.'},
+  robo:{t:'La Tasadora paga bien',ep:'Vendió un alma a buen precio.',cr:'Robó el ovillo de hebra de Liria y se lo vendió a la Tasadora de Merced. Liria no volvió a despertar. Castro Mora tiene, desde esa noche, todas las ventanas encendidas.'},
+  relojero:{t:'El relojero',ep:'Se llevó a alguien del valle, y el reloj se movió cinco minutos.',cr:'Se llevó a Tobías Lir del valle. Él envejeció dieciocho años en un paso y se rió como un chico.'},
+  vecino:{t:'Vecino de la Demora',ep:'Llegó tarde a su propia vida.',cr:'Se quedó un día más, y otro. Ahora vive en Remanso, y cada invierno recibe un sobre negro.'},
+  huesped:{t:'El huésped sagrado',ep:'Rompió la mesa.',cr:'Atacó a su anfitrión después de comer bajo su techo. Haldor le quemó una puerta en la mano y la niebla le cobró todos sus años de una vez.',muerte:1},
+  caida:{t:'La niebla no tiene fondo',ep:'Prefirió la pared al carruaje.',cr:'Quiso subir al castillo por la pared norte y la niebla no le devolvió el cuerpo.',muerte:1},
+  arena:{t:'Arena hacia arriba',ep:'Dio vuelta el reloj equivocado.',cr:'Se equivocó con los relojes de la torre. La arena le cobró los años que le quedaban.',muerte:1}
+};
+const d=n=>1+Math.floor(Math.random()*n);
+const v=s=>s.v;
+let S=null;
+const KS='urdamar-demo-partida',KT='urdamar-demo-trofeos',KH='urdamar-demo-salon';
+const lee=(k,def)=>{try{const x=localStorage.getItem(k);return x?JSON.parse(x):def}catch(e){return def}};
+const graba=(k,x)=>{try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}};
+const borra=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const P=(...xs)=>xs.filter(Boolean).map(x=>x.startsWith('—')?`<p class="dial">${x}</p>`:`<p>${x}</p>`).join('');
+const N=s=>H[s.h].nombre;
+
+/* ---------- escenas ---------- */
+const E={
+niebla:{img:'valle',t:'El camino que se apaga',x:s=>P(
+  'El camino a Valdemora no termina: se apaga. A cien pasos del último mojón, la niebla empieza a la altura de las rodillas; a doscientos, ya te llega al pecho. Huele a ropa guardada.',
+  {tessa:'Ione Calvo te despidió en la puerta del cementerio con tres órdenes: contá los muertos, encontrá el hilo, no lo mates sin pruebas. Ilario Vant fue su compañero de armas. Dijo su nombre como quien escupe una espina.',
+   fina:'La Tasadora de Merced te pagó la mitad por adelantado: cuarenta coronas por un recuerdo, el de la noche de 912, cuando el valle se hundió. "Los recuerdos de un señor se guardan donde duerme", te dijo. "Y este no duerme nunca."',
+   ilda:'La carta llegó al hospicio de Saelith con el lacre deshecho por el tiempo: pedían una sanadora para Remanso. Estaba fechada hace treinta y ocho años. Las hermanas se rieron. Vos no. A vos también te devolvieron tarde.'}[s.h],
+  'Delante, un hombre con una bolsa de cuero camina en tu misma dirección, sin apuro. Cada tanto saca un sobre, mira la fecha y suspira. A la izquierda, entre los árboles, asoma el campanario de una capilla de Morvath sin campana.'),
+  o:s=>[{t:'Alcanzar al hombre de la bolsa',ir:'cartero'},{t:'Desviarte hacia la capilla',ir:'capilla'},{t:'Cerrar los ojos y escuchar la Tijera',ex:'tessa',ir:'sentido'}]},
+sentido:{img:'valle',t:'La Tijera',x:s=>P(
+  'Bajás la cabeza y rezás la fórmula de la orden. La Tijera de Morvath no se ve: se siente, como el frío de una hoja cerca del cuello.',
+  'Entonces los notás. Miles de hilos finísimos salen del pueblo, de cada casa, de cada cama, y suben por la niebla hacia el norte, hacia el castillo. Están tensos. Alguien tira de ellos.',
+  'Es lo que Ione sospechaba. Ahora es una prueba.'),
+  al:s=>{v(s).hilos=1},o:s=>[{t:'Alcanzar al hombre de la bolsa',ir:'cartero'},{t:'Desviarte hacia la capilla',ir:'capilla'}]},
+cartero:{img:'valle',t:'El cartero de la niebla',x:s=>P(
+  '—Ulpiano, cartero —dice, y te muestra un sobre amarillento—. Esta es para la viuda Tárrega. El hijo le avisa que vuelve para la cosecha. La escribió en 1009. El hijo ya volvió, se casó y se murió, pero la carta llega hoy. Acá todo llega tarde, salvo el señor.',
+  'Le preguntás qué quiere decir. Se encoge de hombros: "Que el señor cobra puntual".',
+  'Te acompaña hasta la entrada del pueblo. Antes de irse, te da un consejo que no pediste:',
+  '—Si te invitan al castillo, comé. El que come bajo un techo es huésped por tres días, y nadie puede tocarlo. Pero ojo: tampoco vos podés tocar a nadie.'),
+  al:s=>{v(s).consejo=1},o:s=>[{t:'Entrar a Remanso',ir:'remanso'}]},
+capilla:{img:'valle',t:'La capilla sin campana',x:s=>P(
+  'La capilla no tiene puerta. Adentro, sentado en el primer banco, hay un hombre con el hábito gris de los Cortadores. Murió hace pocos días: todavía no huele. Tiene la cara de un viejo de noventa años y las manos de un muchacho.',
+  'Sobre el altar hay una tijera abierta clavada en la madera, como se deja en la Noche del Corte.'),
+  o:s=>[{t:'Sentarte a su lado y preguntarle',ex:'ilda',ir:'muerto'},{t:'Revisar el altar y el hábito',ti:{h:'per',cd:12,ok:'diario',mal:'capilla_nada'}},{t:'Volver al camino',ir:'remanso'}]},
+muerto:{img:'valle',t:'Fray Oseas',x:s=>P(
+  'Los devueltos saben cómo se les habla a los que acaban de irse: bajito y sin prisa, como a alguien que se está durmiendo. Le tomás la mano joven.',
+  '—Fray Oseas —dice el muerto, sin mover la boca—. Treinta y un años. Me los cobró todos juntos.',
+  '—¿Quién?',
+  '—El Novio. Le cobra un año por invierno a cada casa. Al que se niega, le cobra todo de una vez. Yo me negué.',
+  'Lo último que dice antes de que la Devanadera se lo lleve es casi un ruego:',
+  '—La nena sin sombra trae las invitaciones. No la odies. Es lo único bueno que le queda a él.'),
+  al:s=>{v(s).cobro=1},o:s=>[{t:'Ir a Remanso',ir:'remanso'}]},
+diario:{img:'valle',t:'El cuaderno del fraile',x:s=>P(
+  'Debajo del hábito, el fraile guardaba un cuaderno de tapas blandas. La última página tiene una sola anotación, con letra temblorosa:',
+  '"Le pregunté a la nena cuántos años tiene la señora. Me dijo: los mismos que la noche en que se durmió. Aquí no cumple años quien duerme."'),
+  al:s=>{v(s).pista=1},o:s=>[{t:'Guardar el cuaderno e ir a Remanso',ir:'remanso'}]},
+capilla_nada:{img:'valle',t:'Nada',x:s=>P(
+  'Revolvés el altar y el hábito y no encontrás nada que valga la pena.',
+  'Cuando te das vuelta, la tijera del altar está cerrada. Nadie la tocó. Salís sin correr, pero tampoco despacio.'),
+  o:s=>[{t:'Ir a Remanso',ir:'remanso'}]},
+remanso:{img:'pueblo',t:'Remanso',x:s=>P(
+  'Remanso tiene una plaza, una torre del reloj parada a las once y cuarto, una posada que se llama La Hora Quieta y unas cuarenta casas. La gente es joven y tiene el pelo blanco. Una chica de no más de veinte años te cruza con un balde y te mira con ojos de abuela.',
+  v(s).vis_tob?'':'En la base de la torre, un muchacho canoso pelea con un engranaje del tamaño de una rueda de carro.'),
+  o:s=>[{t:'Entrar a La Hora Quieta',ir:'posada'},{t:'Hablar con el muchacho del reloj',ir:'tobias',si:!v(s).vis_tob},{t:'Subir a los tejados',ex:'fina',ir:'tejados',si:!v(s).vis_tej}]},
+tobias:{img:'pueblo',t:'El relojero',x:s=>P(
+  '—Tobías Lir, relojero. O lo que queda —dice, y se señala el pelo—. Tengo veinticinco. Cuando llegué al valle tenía dieciséis y el pelo negro.',
+  'Hace tres años que intenta medir cuánto se atrasa el valle. Según sus cuentas, por cada día de Remanso pasan tres afuera.',
+  '—¿Y por qué no te vas?',
+  '—Porque el que cruza la niebla paga de golpe todos los años que el valle le guardó. Mi vecino lo intentó. Llegó al mojón con cincuenta años y se cayó con ochenta.'),
+  al:s=>{v(s).vis_tob=1},
+  o:s=>[{t:'Quedarte a mirar cómo arregla el engranaje',ir:'tobias2',fx:s=>v(s).tob=(v(s).tob||0)+1},{t:'Preguntarle qué está callando',ti:{h:'persp',cd:12,ok:'tobias_secreto',mal:'tobias_cierra'}},{t:'Volver a la plaza',ir:'remanso'}]},
+tobias2:{img:'pueblo',t:'Un engranaje',x:s=>P(
+  'Te sentás en el escalón. Él trabaja callado, con las mangas arremangadas y grasa negra hasta los codos. Al rato, sin mirarte, te pasa una llave para que la sostengas.',
+  '—El reloj no anda porque el tiempo de acá no le alcanza —dice—. Pero me gusta pensar que un día lo arreglo y el pueblo se despierta.'),
+  o:s=>[{t:'Prometerle que lo vas a sacar del valle',ir:'promesa',fx:s=>{v(s).tob++;v(s).promesa=1}},{t:'Devolverle la llave y volver a la plaza',ir:'remanso'}]},
+promesa:{img:'pueblo',t:'Una promesa',x:s=>P(
+  'Tobías se ríe. Después deja de reírse.',
+  '—No prometas eso acá. Acá las promesas también llegan tarde. —Se limpia las manos en el delantal, despacio—. Pero gracias.'),
+  o:s=>[{t:'Volver a la plaza',ir:'remanso'}]},
+tobias_secreto:{img:'pueblo',t:'Clara',x:s=>P(
+  'Hay algo que no dice. Lo ves en cómo mira el castillo cada vez que lo nombra. Insistís con suavidad y al final lo suelta:',
+  '—Mi hermana, Clara. El año pasado se ofreció a pagar el año de toda la calle. El Novio le cobró veinte. Ahora vive en el castillo, de doncella. Dice que está bien. Las cartas que manda llegan con letra de vieja.'),
+  al:s=>{v(s).clara=1;v(s).tob=(v(s).tob||0)+1},o:s=>[{t:'Volver a la plaza',ir:'remanso'}]},
+tobias_cierra:{img:'pueblo',t:'El reloj no se arregla solo',x:s=>P('Tobías se da cuenta de que lo estás estudiando y vuelve al engranaje.','—El reloj no se arregla solo —dice, y no habla más.'),
+  o:s=>[{t:'Volver a la plaza',ir:'remanso'}]},
+tejados:{img:'pueblo',t:'Los tejados',x:s=>P(
+  'Los tejados de Remanso son de pizarra floja y musgo, perfectos para alguien que pesa lo que un gato. Desde arriba se ve lo que no se ve desde abajo: un carruaje negro que baja del castillo por el camino de la cornisa, sin ruido, y una nena que cruza la plaza hacia la posada. Tiene el sol a la espalda y no proyecta sombra.',
+  'En la casa del consejo, por una ventana rota, ves un tapiz enorme del valle bordado con hilo de plata.'),
+  al:s=>{v(s).vis_tej=1},o:s=>[{t:'Entrar por la ventana hasta el tapiz',ir:'tapiz'},{t:'Bajar a la posada',ir:'posada'}]},
+tapiz:{img:'pueblo',t:'Lo que dice el tapiz',x:s=>P(
+  'Las polillas leen las telas mejor que nadie: un tapiz es una carta para quien sabe comérsela. Mordés un borde. El hilo de plata tiene gusto a lluvia vieja, y entre puntada y puntada aparece lo que alguien escondió en el bordado: letras.',
+  '"Le pedí que me dejara ir. No me escuchó. Que alguien le diga que lo perdono. L."',
+  'Te guardás un pedazo del hilo. Es de Liria.'),
+  al:s=>{v(s).perdono=1},o:s=>[{t:'Bajar a la posada',ir:'posada'}]},
+posada:{img:'pueblo',t:'La Hora Quieta',x:s=>P(
+  'La Hora Quieta huele a sopa de cebada y a leña húmeda. La posadera, Mirela, tiene veintitrés años y las manos manchadas de una mujer de sesenta. Te sirve sin preguntar.',
+  'Vas por la segunda cucharada cuando se abre la puerta. Entra una nena de unos nueve años, con un vestido negro demasiado formal y un sobre lacrado. Los parroquianos se callan. La luz de la chimenea le da de lleno y no deja sombra en el piso.',
+  `—Para ${N(s)} —dice. Sabe tu nombre.`,
+  'Adentro hay una sola línea, en letra elegante: "Hace ciento treinta y cinco años que ceno solo. Le ruego que me acompañe esta noche. I. V."'),
+  o:s=>[{t:'Aceptar la invitación',ir:'carruaje'},{t:'Preguntarle a la nena quién es',ir:'ama',si:!v(s).vis_ama},{t:'Rechazarla',ir:'rechazo'}]},
+ama:{img:'pueblo',t:'Ama',x:s=>P(
+  '—Me llamo Ama. Soy la mensajera del señor —lo dice con orgullo—. A mí no me puede cobrar, porque no tengo años de verdad. Nací hueca.',
+  'Te mira el cuello, las manos y la ropa, como si te estuviera midiendo.',
+  '—Él es bueno conmigo. Es el único que no se aparta cuando paso.'),
+  al:s=>{v(s).vis_ama=1},
+  o:s=>[{t:'Darle algo tuyo: una cinta, una moneda, un pañuelo',ir:'ama_regalo'},{t:'Aceptar la invitación',ir:'carruaje'},{t:'Rechazarla',ir:'rechazo'}]},
+ama_regalo:{img:'pueblo',t:'Un regalo',x:s=>P(
+  'Ama mira lo que le diste como si nadie le hubiera regalado nada nunca. Lo guarda en el bolsillo del vestido.',
+  '—Le voy a decir que sos amable —dice—. Él quiere saber esas cosas.'),
+  al:s=>{v(s).ama=1;gana('sinsombra')},o:s=>[{t:'Aceptar la invitación',ir:'carruaje'},{t:'Rechazarla',ir:'rechazo'}]},
+rechazo:{img:'pueblo',t:'Una respuesta',x:s=>P(
+  '—Decile que no ceno con alguien que les cobra a los vivos —contestás. Ama asiente, sin enojo, y se va.',
+  'Dormís en la posada. A medianoche te despierta el frío: la niebla entró por debajo de la puerta y te cubre la cama como una sábana. Al amanecer, en el espejo, tenés un mechón blanco que ayer no estaba.',
+  'En la almohada hay otra nota: "Una invitación rechazada también es una respuesta. Le cobré un año por la molestia. Esta noche la invitación sigue en pie."'),
+  al:s=>{s.anios++;v(s).rechazo=1},o:s=>[{t:'Aceptar esta vez',ir:'carruaje'},{t:'Subir al castillo por tu cuenta, de noche',ir:'escalada'}]},
+escalada:{img:'castillo',t:'La pared norte',x:s=>P(
+  'El camino de la cornisa sube en zigzag. Por la pared norte se ahorra media hora, si uno no se cae. La niebla moja la piedra y no deja ver el fondo.'),
+  o:s=>[{t:s.h==='fina'?'Trepar la pared norte, planeando donde haga falta':'Trepar la pared norte',ti:{h:s.h==='fina'?'sig':'atl',cd:14,ok:'cocina',mal:'caida_mal'}},{t:'Tomar el camino de la cornisa',ir:'cornisa'}]},
+caida_mal:{img:'castillo',t:'La piedra mojada',muerte:'caida',x:s=>P(
+  'Una piedra se suelta bajo tu mano y caés. Golpeás dos salientes antes de quedar colgada de una raíz, con la boca llena de sangre.',
+  s.hp>0?'Arriba falta la mitad. Abajo no se ve nada.':''),
+  al:s=>{s.hp-=d(6)+d(6)+d(6)},
+  o:s=>[{t:'Seguir subiendo',ti:{h:s.h==='fina'?'sig':'atl',cd:14,ok:'cocina',mal:'caida_fin'}},{t:'Bajar como puedas y tomar el camino de la cornisa',ir:'cornisa'}]},
+caida_fin:{img:'castillo',t:'',fin:'caida'},
+cornisa:{img:'castillo',t:'El camino de la cornisa',x:s=>P(
+  'A mitad del camino te espera el carruaje negro, con la puerta abierta. Adentro está Ama.',
+  '—El señor dijo que eras orgullosa —te dice—. No tonta.'),
+  o:s=>[{t:'Subir al carruaje',ir:'cena'}]},
+cocina:{img:'castillo',t:'La cocina',x:s=>P(
+  'Entrás por la ventana de la cocina. Una doncella de manos jóvenes y cara de cuarenta años te encuentra entre los barriles. No grita.',
+  '—Soy Clara —dice—. Si no sos huésped, él puede hacer con vos lo que quiera. Subí al comedor. Todavía estás a tiempo de sentarte a la mesa.'),
+  al:s=>{v(s).cocina=1;v(s).clara=1},o:s=>[{t:'Seguirla al comedor',ir:'cena'}]},
+carruaje:{img:'castillo',t:'El carruaje',x:s=>P(
+  'El carruaje no tiene cochero: los caballos conocen el camino. Ama se sienta enfrente, con las manos sobre las rodillas, y no habla. En la pared hay un reloj pequeño cuyas agujas giran al revés.',
+  'Castro Mora aparece de golpe, como si la niebla lo hubiera tapado con la mano. Hay luz en tres ventanas. En la torre más alta no hay ninguna.'),
+  o:s=>[{t:'Bajar',ir:'cena'}]},
+cena:{img:'ilario',t:'El Novio',x:s=>P(
+  'El comedor es largo y está preparado para veinte. Hay un solo plato servido, frente a tu silla, y otro vacío en la cabecera.',
+  'Ilario Vant se levanta cuando entrás. Es más alto de lo que imaginabas, y está más cansado. Lleva la armadura de la Tijera Silenciosa bajo un abrigo de luto que se cae a pedazos, y el anillo de bodas cosido al dedo con hilo de plata. Uno de sus ojos es del color de la niebla.',
+  '—Gracias por venir —dice, y suena sincero—. Por favor, coma. Acá la sopa tarda en enfriarse, como todo.',
+  {tessa:'Mira la insignia de tu pecho y sonríe apenas. —Ione todavía me odia. Bien. Alguien tiene que hacerlo con constancia.',
+   fina:'Te mira las antenas sin disimulo. —Una polilla en mi casa. La Tasadora de Merced siempre tuvo sentido del humor. ¿Cuánto le prometió por mis recuerdos? Sea lo que sea, le pagaron poco.',
+   ilda:'Te mira los labios, que siguen un poco azules desde el día del sorteo. —Una devuelta. A usted también se negaron a llevarla. Ya ve que tenemos algo en común.'}[s.h],
+  v(s).rechazo?'—Y gracias por el año —agrega—. No hacía falta, pero se lo agradezco igual.':'',
+  v(s).cocina?'—Entró por la cocina. Clara me avisó. No se preocupe: a esta mesa se llega como se puede.':'',
+  v(s).ama?'—Ama me contó que fue amable con ella. Se lo agradezco más que la visita.':'',
+  'La sopa huele bien y tenés hambre. La ley de Haldor es clara: si comés bajo su techo, sos su huésped por tres días, y él el tuyo. Ninguno puede dañar al otro.'),
+  o:s=>[{t:'Comer y preguntarle por su esposa',ir:'cena_liria',fx:s=>s.huesped=1},
+    {t:'Comer y acusarlo de robarle los años al valle',fx:s=>s.huesped=1,ti:{h:'pers',cd:15,ven:s=>!!(v(s).hilos||v(s).cobro||v(s).clara),ok:'acusa_ok',mal:'acusa_mal'}},
+    {t:'Comer y recitar el juramento de la Tijera',ex:'tessa',ir:'juramento',fx:s=>s.huesped=1},
+    {t:'Comer y, cuando baje la guardia, clavarle el cuchillo de la mesa',ir:'huesped_fin',fx:s=>s.huesped=1},
+    {t:'No tocar el plato y escucharlo de pie',ir:'no_come'}]},
+huesped_fin:{img:'ilario',t:'',fin:'huesped'},
+juramento:{img:'ilario',t:'El juramento',x:s=>P(
+  'Te ponés de pie y lo decís como te lo enseñaron, con la mano en la insignia: "Corto lo que debe cortarse. No retengo lo que no es mío. Respondo ante la Tijera y ante nadie más".',
+  'Ilario cierra los ojos y mueve los labios con vos, palabra por palabra. Cuando terminás, tarda en abrirlos.',
+  '—Hace ciento treinta y cinco años que no lo escuchaba —dice—. Lo rompí entero. "No retengo lo que no es mío." La retengo a ella. Lo sé.'),
+  al:s=>{v(s).juramento=1;s.ril+=2},o:s=>[{t:'Preguntarle por ella',ir:'cena_liria'}]},
+acusa_ok:{img:'ilario',t:'Con pruebas',x:s=>P(
+  'Ponés sobre la mesa lo que sabés.'+(v(s).hilos?' Los hilos que viste subir desde cada cama.':'')+(v(s).cobro?' Lo que te dijo el fraile muerto.':'')+(v(s).clara?' Lo de Clara, la hermana de Tobías.':'')+' No levantás la voz. No hace falta.',
+  'Ilario escucha hasta el final. Después deja la copa.',
+  '—Todo es cierto —dice—. Y no me arrepiento de nada, salvo de Clara. Le cobré veinte años porque los ofreció y yo tenía miedo. —Te mira con algo nuevo, parecido al respeto—. Vino preparada. Entonces hablemos como gente que sabe de qué habla.'),
+  al:s=>{s.ril++;v(s).evid=1;gana('evidencia')},o:s=>[{t:'Preguntarle por qué lo hace',ir:'cena_liria'}]},
+acusa_mal:{img:'ilario',t:'Una sospecha',x:s=>P(
+  'Lo acusás. Ilario te deja terminar con la paciencia de quien escuchó la misma acusación cien veces.',
+  '—¿Pruebas? —pregunta—. Usted vino a mi mesa con una sospecha y la sirvió como si fuera un plato. —Sonríe sin ganas—. Coma. Después le cuento lo que de verdad quiere saber.'),
+  al:s=>{s.ril--},o:s=>[{t:'Escucharlo',ir:'cena_liria'}]},
+no_come:{img:'ilario',t:'Sin techo',x:s=>P(
+  'Dejás la cuchara sobre el mantel. Ilario lo nota y asiente despacio.',
+  '—Como quiera. Entonces no es mi huésped, y yo no soy el suyo. Es una franqueza que se agradece.',
+  'Por primera vez lo ves como lo que es: un hombre armado en su propia casa, frente a alguien a quien ninguna ley protege.'),
+  al:s=>{s.huesped=0},o:s=>[{t:'Preguntarle por su esposa',ir:'cena_liria'}]},
+cena_liria:{img:'ilario',t:'Liria',x:s=>P(
+  '—Liria —dice, y el nombre le cambia la cara—. Murió en el invierno de 912, de fiebre, con veintinueve años. Yo era cazador de resucitadores. Sabía exactamente lo que hacía cuando corté su hebra antes que Morvath y la até a la mía.',
+  'Hace girar el anillo cosido.',
+  '—Duerme en la torre alta. Despierta una noche por año. Este año ya despertó dos veces, y eso me asusta más que usted.',
+  '—¿Y los años del valle?',
+  '—La sostienen. Un año por invierno, por casa. —No baja la vista—. Ustedes dejan morir a quienes aman y llaman a eso piedad. Yo no pude.'),
+  al:s=>{v(s).edad=1},o:s=>[{t:'Dejar que siga hablando',ir:'trato'}]},
+trato:{img:'ilario',t:'El trato',x:s=>P(
+  '—Le propongo algo —dice Ilario—. Quédese tres días, como mi huésped. Al tercer amanecer, deme un año de su vida. Uno solo. A cambio, este invierno no le cobro a Remanso. A ninguna casa.',
+  'Hace la cuenta en voz alta, como un comerciante honesto:',
+  '—Un año suyo por cuarenta de ellos. Usted es joven. Ellos ya no.',
+  'Es un buen trato. Es el tipo de trato que hace la gente que después no puede dormir.'),
+  o:s=>[{t:'Aceptar: un año tuyo por el invierno de Remanso',ir:'trato_si',fx:s=>v(s).trato=1},
+    {t:'Rechazar el trato',ir:'trato_no',fx:s=>v(s).trato=0},
+    {t:'Ofrecerle dos: "Yo ya morí una vez; el resto es prestado"',ex:'ilda',ir:'trato_doble',fx:s=>v(s).trato=1},
+    {t:'Contraofertar: "Quiero el recuerdo de la noche de 912, no la sopa"',ex:'fina',ir:'trato_recuerdo'}]},
+trato_si:{img:'ilario',t:'Hecho',x:s=>P('—Hecho —dice, y te tiende la mano. Tiene la piel fría y el pulso lento, como si el corazón también le llegara tarde. Clara aparece para llevarte a tu cuarto.'),o:s=>[{t:'Seguir a Clara',ir:'noche'}]},
+trato_no:{img:'ilario',t:'Sin trato',x:s=>P('—Lo entiendo —dice, sin rencor—. Yo tampoco aceptaría en su lugar. Pero esta noche Remanso se va a dormir pensando que alguien vino a salvarlo, y mañana se va a despertar más vieja.'),o:s=>[{t:'Ir a tu cuarto',ir:'noche'}]},
+trato_doble:{img:'ilario',t:'Una devuelta no regatea',x:s=>P('Ilario te mira un rato largo.','—Los devueltos no saben regatear —dice al final—. Acepto uno. El otro guárdelo: algún día va a querer gastarlo en algo mejor que yo.'),
+  al:s=>{s.ril++},o:s=>[{t:'Ir a tu cuarto',ir:'noche'}]},
+trato_recuerdo:{img:'ilario',t:'Negocios',x:s=>P(
+  '—Ah —dice Ilario, divertido por primera vez—. Negocios. —Se toca la sien—. Ese recuerdo es lo único que me queda de ella despierta y entera. No se vende.',
+  '—Pero le hago otra oferta. Si esta noche sube a la torre y Liria la deja pasar, le regalo lo que encuentre ahí.'),
+  al:s=>{v(s).trato=0;v(s).oferta=1},o:s=>[{t:'Ir a tu cuarto',ir:'noche'}]},
+noche:{img:'castillo',t:'La campana',x:s=>P(
+  'Tu cuarto tiene una cama con dosel, una ventana a la niebla y un reloj de arena sobre la mesa de luz. La arena cae hacia arriba.',
+  'Pasada la medianoche suena una campana que no debería existir: la capilla del valle no tiene campana. Por el pasillo pasa Clara corriendo, con una vela. Al verte, se frena.',
+  '—La señora despertó —susurra—. Otra vez. Él está en la cripta y no la oyó. No sé si avisarle.',
+  'Tiene las manos de una chica de veinte años y la cara de una mujer de cuarenta.'),
+  o:s=>[{t:'Pedirle a Clara que te lleve a la torre',ir:'puerta'},{t:'Ir sola, por el techo, sin que nadie te vea',ex:'fina',ir:'puerta',fx:s=>v(s).techo=1},{t:'Decirle que avise a Ilario',ir:'aviso'},{t:'Volver a la cama: no es asunto tuyo',ir:'tercer'}]},
+aviso:{img:'castillo',t:'Pasos en la escalera',x:s=>P('Clara corre escaleras abajo. Al rato escuchás pasos pesados que suben a la torre de dos en dos. Después, nada, ni una voz.','Al amanecer, Ilario desayuna con los ojos rojos y no te mira.'),o:s=>[{t:'Esperar los tres días',ir:'tercer'}]},
+puerta:{img:'torre',t:'La puerta de la torre',x:s=>P(
+  'La puerta de la torre no tiene cerradura. A la altura de los ojos tiene tres relojes de arena embutidos en la madera y, debajo, tallada con letra de convento, una pregunta:',
+  '"¿Cuántos años tiene la señora de esta casa?"',
+  'Más abajo, más chico, como una advertencia: "Aquí no cumple años quien duerme".',
+  'Cada reloj tiene un número grabado en la base: 29, 135 y 164.'+(v(s).pista?' Te acordás de la última página del cuaderno del fraile.':'')+(v(s).edad?' Ilario te dijo cuándo murió ella y a qué edad.':''),
+  v(s).techo?'Llegaste por el techo, sola. Nadie te mira.':'Clara se queda dos escalones más abajo. —La última vez que alguien se equivocó —dice—, la arena le cayó encima. No era arena.'),
+  o:s=>[{t:'Dar vuelta el reloj del 29',ir:'puerta_ok'},{t:'Dar vuelta el reloj del 135',ir:'puerta_mal'},{t:'Dar vuelta el reloj del 164',ir:'puerta_mal'}]},
+puerta_mal:{img:'torre',t:'Arena',muerte:'arena',x:s=>P(
+  'La arena sube, sale del reloj y se te pega a la cara como un enjambre. Durante un segundo sentís todos los cumpleaños que no vas a tener. Cuando se va, tenés las manos más flacas.'),
+  al:s=>{s.intentos++;s.anios+=3;s.hp-=d(6)+d(6)+2},o:s=>[{t:'Probar otro reloj',ir:'puerta'},{t:'Bajar y volver a la cama',ir:'tercer'}]},
+puerta_ok:{img:'torre',t:'Veintinueve',x:s=>P('El reloj del 29 gira solo en tu mano. La arena se queda quieta en el medio, suspendida, y la puerta se abre hacia adentro sin ruido.','Liria tiene veintinueve años desde hace ciento treinta y cinco.'),
+  al:s=>{if(!s.intentos)gana('cerradura')},o:s=>[{t:'Entrar',ir:'liria'}]},
+liria:{img:'torre',t:'Liria',x:s=>P(
+  'Está sentada en la cama, con el pelo suelto y un camisón de otra época. Es muy hermosa y muy pálida, y cuando habla la voz le llega a destiempo: los labios se mueven primero y las palabras después, como el trueno después del relámpago.',
+  '—Usted no es Ilario.',
+  '—Cada vez que despierto entiendo menos quién soy. Me quedan pocos recuerdos propios; los demás son de la gente del valle. Hoy me acordé de la boda de una mujer que no conozco. —Se toca el pecho—. Esto que late no es mío. Le pedí que me dejara ir la primera noche. No me escuchó. No me escucha nunca: me quiere demasiado para escucharme.',
+  v(s).perdono?'Sacás el hilo de plata del tapiz. Liria lo reconoce y se le llenan los ojos. —Lo encontró. Nadie lo encontró en ciento treinta años.':''),
+  o:s=>[{t:'Desenvainar la Tijera y ofrecerle el corte',ex:'tessa',ir:'corte_fin'},
+    {t:'Ofrecerle los ritos de Saelith para que se vaya en paz',ex:'ilda',ir:'misericordia_fin'},
+    {t:'Ir a buscar a Ilario y obligarlo a escucharla',ir:'confronta'},
+    {t:'Sacarla del valle ahora, por la niebla',ir:'polvo_fin'},
+    {t:'Tomar el ovillo de hebra que brilla junto a la almohada',ex:'fina',ir:'robo_fin'},
+    {t:'Cerrar la puerta y dejarla dormir',ir:'tercer'}]},
+confronta:{img:'torre',t:'La cripta',x:s=>P(
+  'Bajás a la cripta. Ilario está de rodillas frente a una tumba vacía con el nombre de ella. Cuando le decís que Liria despertó y quiere hablarle, sube los escalones de dos en dos.',
+  'En la torre, ella le repite lo que te dijo a vos. Él no la mira a ella: te mira a vos.',
+  '—Usted le llenó la cabeza.',
+  'Tenés que convencerlo de que la escuche.'),
+  o:s=>[{t:'Mostrarle el hilo del tapiz: "Ella ya te perdonó. Lo bordó hace ciento treinta años"',si:!!v(s).perdono,ir:'novio_fin'},
+    {t:'Hablarle de todo lo que ella perdió para que él no perdiera nada',ti:{h:'pers',cd:s=>Math.max(8,17-2*Math.max(0,s.ril)-(v(s).juramento?2:0)),ok:'novio_fin',mal:'confronta_mal'}}]},
+confronta_mal:{img:'torre',t:'Fuera de la torre',x:s=>P('—No —dice Ilario, y por primera vez levanta la voz—. Váyase de esta torre.'+(s.huesped?' Mañana se termina su tercer día. Después, ya no va a ser mi huésped.':''),'Liria cierra los ojos y vuelve a dormirse.'),
+  al:s=>{s.ril--},o:s=>[{t:'Bajar',ir:'tercer'}]},
+tercer:{img:'castillo',t:'El tercer amanecer',x:s=>P(
+  'Pasan los días. Ilario es un anfitrión perfecto: comidas largas, libros de su biblioteca, paseos por las almenas, donde la niebla parece un mar. No vuelve a hablar de Liria.',
+  v(s).trato?'Al tercer amanecer, como prometiste, te tiende la mano. Sentís el tirón: un año entero que se va, como un hilo que alguien saca de un dobladillo. En el espejo tenés una arruga nueva. Abajo, Remanso no va a pagar este invierno.':'Al tercer amanecer, Ilario baja al valle a cobrar.',
+  'El carruaje te espera en la puerta.'),
+  al:s=>{if(v(s).trato&&!v(s).pagado){s.anios++;v(s).pagado=1}},
+  o:s=>[{t:'Irte del valle',ir:v(s).trato?'cumplio_fin':'cortesia_fin'},
+    {t:'Pasar por Remanso a buscar a Tobías',si:!!(v(s).promesa&&v(s).tob>=2),ir:'relojero_fin'},
+    {t:'Quedarte un día más',ir:'vecino_fin'}]},
+cumplio_fin:{img:'valle',fin:'cumplio',x:s=>P('Cruzás la niebla con un año menos y un pueblo entero que no lo sabe. En el mojón, te das vuelta. Castro Mora tiene luz en tres ventanas, como siempre.')},
+cortesia_fin:{img:'valle',fin:'cortesia',x:s=>P('Cruzás la niebla igual que entraste. A tus espaldas, en Remanso, alguien abre un sobre negro.')},
+corte_fin:{img:'torre',fin:'corte',x:s=>P(
+  'Liria mira la Tijera y asiente, como quien ve llegar un carruaje que esperó mucho tiempo.',
+  '—Dígale que no fue culpa suya. Él va a creer que sí.',
+  'Cortás. No hay sangre: hay un sonido de cuerda floja y un hilo de plata que se suelta de su pecho, sale por la ventana hacia el valle y se desata en cientos de hebras, una por cada casa.',
+  'Abajo, en el castillo, un hombre grita. Es un grito que no termina.')},
+misericordia_fin:{img:'torre',fin:'misericordia',x:s=>P(
+  'Le tomás las manos y rezás la oración de los hospicios, la que se les dice a los que se van: no pide nada, no promete nada. Liria la conoce; la rezaba de chica. La dicen juntas.',
+  'Al final, ella sonríe y se queda quieta, y la hebra que la ataba se afloja sola, sin cortes, como un nudo que alguien desató con paciencia.',
+  'Ilario llega cuando ya terminó. No grita. Se arrodilla junto a la cama y te pregunta, con voz de chico:',
+  '—¿Dijo algo?')},
+novio_fin:{img:'torre',fin:'novio',x:s=>P(
+  'Ilario mira el hilo, o la mira a ella, o te mira a vos; cuesta saberlo. Después se sienta en el borde de la cama, como un viudo cualquiera.',
+  '—Ciento treinta y cinco años —dice—. Y lo único que me pediste fue esto.',
+  'Se descose el anillo del dedo, puntada por puntada, con la uña. Tarda mucho. Nadie lo apura. Cuando se suelta el último hilo, Liria cierra los ojos y él le sostiene la mano hasta que deja de estar tibia.',
+  'Al amanecer, por primera vez en ciento treinta y cinco años, Remanso amanece a la hora.')},
+polvo_fin:{img:'valle',fin:'polvo',x:s=>P(
+  'La envolvés en tu capa y bajan por la escalera de servicio. El carruaje negro espera en el patio; los caballos conocen el camino.',
+  'Llegan al mojón con la primera luz. Liria baja y da un paso fuera de la niebla.',
+  'Ciento treinta y cinco años le caen encima en lo que dura un suspiro. No alcanza a gritar. Te queda en las manos una capa vacía, llena de un polvo fino que huele a lavanda.',
+  'Desde el castillo, el viento trae un sonido que vas a escuchar el resto de tu vida.')},
+robo_fin:{img:'torre',fin:'robo',x:s=>P(
+  'El ovillo es del tamaño de un puño y late. Es la hebra de Liria, enrollada sobre sí misma: todo lo que Ilario robó para sostenerla. Liria te ve tomarlo y no te detiene.',
+  '—¿Qué va a hacer con eso?',
+  '—Venderlo —contestás. A una polilla no le enseñan a mentir en momentos así.',
+  '—Al menos alguien va a sacar provecho —dice ella, y cierra los ojos.',
+  'Salís por el techo antes del amanecer. Detrás de vos, Castro Mora enciende todas sus ventanas a la vez.')},
+relojero_fin:{img:'valle',fin:'relojero',x:s=>P(
+  'Tobías está en la torre del reloj. Cuando le decís que te vas y que hay lugar en el carruaje, se queda con el engranaje en la mano.',
+  '—Del otro lado tengo cuarenta y tantos —dice.',
+  '—Y del otro lado hay relojes que andan.',
+  'Cruzan la niebla juntos. En el mojón, Tobías envejece dieciocho años en un parpadeo: se le abre la cara en arrugas finas y se le cae un diente. Se lo mira en la palma y se ríe, una risa enorme, de chico.',
+  'Afuera es primavera. Adentro, en la niebla, la torre de Remanso da las once y veinte.')},
+vecino_fin:{img:'pueblo',fin:'vecino',x:s=>P(
+  'Te quedás un día más, y otro. Ilario no te echa: un huésped que no se va deja de ser huésped y pasa a ser vecino.',
+  'Te mudás a Remanso. Las cartas que escribís a tu casa llegan, pero tarde: la primera la reciben cuando ya te dieron por muerta; la segunda, cuando ya nadie se acuerda de quién eras.',
+  'A fin de año, la nena sin sombra golpea tu puerta con un sobre negro. Es la cuenta del invierno.')},
+};
+E.caida_fin.x=s=>P('Tu mano busca la piedra y encuentra niebla. Caés mucho más de lo que debería medir la pared. No hay golpe: hay un frío que sube y un silencio donde antes estaba tu nombre.');
+E.huesped_fin.x=s=>P(
+  'El cuchillo entra entre dos placas de la armadura. Ilario no se mueve. Te mira con algo parecido a la lástima.',
+  '—Comió bajo mi techo —dice.',
+  'La marca aparece primero en tu palma: una puerta quemada en la piel, de bordes rojos. Haldor no perdona. Después llega la niebla, y con la niebla los años; no los del valle: los tuyos, todos los que te quedaban, cobrados de golpe.',
+  'Lo último que ves es a Ilario cerrándote los ojos con dos dedos, con cuidado, como se hace con los huéspedes.');
+
+/* ---------- ilustraciones ---------- */
+const luna=(x,y,r)=>{const a=[x-r*.62,y+r*.05],c=[x,y+r*.95],b=[x+r*.6,y-r*.1];let pts='';
+  for(let i=1;i<9;i++){const t=i/9,u=1-t,px=u*u*a[0]+2*u*t*c[0]+t*t*b[0],py=u*u*a[1]+2*u*t*c[1]+t*t*b[1],dx=2*u*(c[0]-a[0])+2*t*(b[0]-c[0]),dy=2*u*(c[1]-a[1])+2*t*(b[1]-c[1]),l=Math.hypot(dx,dy),nx=-dy/l*6,ny=dx/l*6;pts+=`<line x1="${px-nx}" y1="${py-ny}" x2="${px+nx}" y2="${py+ny}" stroke="#6f6984" stroke-width="2" stroke-linecap="round"/>`}
+  return `<circle cx="${x}" cy="${y}" r="${r+18}" fill="#f2e9ff" opacity=".08"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#lun)"/><path d="M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}" fill="none" stroke="#8d86a3" stroke-width="2.2"/>${pts}`};
+const castillo=(x,y,k)=>{const t=(dx,w,h)=>`<rect x="${x+dx*k}" y="${y-h*k}" width="${w*k}" height="${h*k}" fill="#0d0618"/><path d="M${x+dx*k-3*k} ${y-h*k} L${x+(dx+w/2)*k} ${y-(h+26)*k} L${x+(dx+w+3)*k} ${y-h*k}Z" fill="#0d0618"/>`;
+  const ven=[[6,-70],[34,-52],[58,-96]].map(([a,b])=>`<rect x="${x+a*k}" y="${y+b*k}" width="${4*k}" height="${7*k}" fill="#ffb347"/>`).join('');
+  return `<path d="M${x-40*k} ${y+40*k} L${x-10*k} ${y} L${x+90*k} ${y} L${x+120*k} ${y+40*k}Z" fill="#0d0618"/>${t(0,18,80)}${t(26,22,60)}${t(52,16,118)}${t(74,14,70)}<rect x="${x}" y="${y-40*k}" width="${88*k}" height="${40*k}" fill="#0d0618"/>${ven}`};
+const pueblo=()=>{let h='';const r=[11,23,7,31,19,5,29,13];for(let i=0;i<8;i++){const x=20+i*48,w=34,hh=36+r[i];h+=`<rect x="${x}" y="${440-hh}" width="${w}" height="${hh}" fill="#120820"/><path d="M${x-4} ${440-hh} L${x+w/2} ${440-hh-18} L${x+w+4} ${440-hh}Z" fill="#120820"/><rect x="${x+12}" y="${448-hh+12}" width="7" height="9" fill="#ffb347" opacity="${.5+(r[i]%3)*.2}"/>`}
+  return h+`<rect x="186" y="300" width="30" height="140" fill="#160a28"/><path d="M180 300 L201 262 L222 300Z" fill="#160a28"/><circle cx="201" cy="320" r="10" fill="none" stroke="#c9bfd6" stroke-width="2"/><line x1="201" y1="320" x2="201" y2="313" stroke="#c9bfd6" stroke-width="2"/><line x1="201" y1="320" x2="205" y2="321" stroke="#c9bfd6" stroke-width="2"/>`};
+const hilos=()=>{let h='';for(let i=0;i<14;i++){const x=10+i*29;h+=`<path d="M${x} 500 Q${x+20} 330 ${300} 205" fill="none" stroke="#e6e9f0" stroke-width=".7" opacity=".35"/>`}return h};
+const ESC={
+  valle:{cie:['#0b0221','#3a0f4f','#b3245a'],c:s=>`${luna(300,95,40)}<path d="M0 330 L70 250 L130 300 L210 220 L290 290 L360 240 L400 270 L400 500 L0 500Z" fill="#2a1440"/>${castillo(230,236,.55)}${s&&s.v.hilos?hilos():''}<path d="M0 380 L120 340 L240 390 L400 350 L400 500 L0 500Z" fill="#170a2b"/>`},
+  pueblo:{cie:['#0b0221','#2e0d44','#8e1f52'],c:s=>`${luna(320,80,34)}<path d="M0 300 L90 230 L170 280 L260 210 L400 290 L400 500 L0 500Z" fill="#241238"/>${castillo(270,232,.42)}${pueblo()}<rect x="0" y="440" width="400" height="60" fill="#0d0618"/>`},
+  castillo:{cie:['#07011a','#2a0a45','#a01e4c'],c:s=>`${luna(90,90,46)}<path d="M0 420 L60 330 L140 300 L170 250 L260 250 L300 300 L400 330 L400 500 L0 500Z" fill="#1a0b2e"/>${castillo(150,250,1.35)}`},
+  torre:{cie:['#05010f','#1c0738','#5d1a6e'],c:s=>`${luna(110,110,52)}<rect x="230" y="120" width="110" height="380" fill="#0f0720"/><path d="M220 120 L285 30 L350 120Z" fill="#0f0720"/><rect x="270" y="190" width="30" height="48" rx="15" fill="#ffb347" opacity=".85"/><path d="M0 470 L400 440 L400 500 L0 500Z" fill="#08030f"/>`}
+};
+const svgEsc=(k,s)=>{const e=ESC[k]||ESC.valle;const nb=[0,1,2].map(i=>`<ellipse class="niebla" cx="${120+i*120}" cy="${430-i*30}" rx="240" ry="${40+i*8}" fill="#d9c9ea" opacity="${.16-i*.03}"/>`).join('');
+  return `<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustración de la escena"><defs><linearGradient id="cie" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${e.cie[0]}"/><stop offset=".55" stop-color="${e.cie[1]}"/><stop offset="1" stop-color="${e.cie[2]}"/></linearGradient><radialGradient id="lun" cx=".4" cy=".35"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bdb6cf"/></radialGradient></defs><rect width="400" height="500" fill="url(#cie)"/>${[0,1,2,3,4].map(i=>`<rect x="0" y="${300+i*14}" width="400" height="${6-i}" fill="#ff6ad5" opacity=".12"/>`).join('')}${e.c(s)}${nb}</svg>`};
+const pintar=(el,k,s)=>{el.innerHTML=(k==='ilario'?'<img src="img/ilario.jpg" alt="Ilario Vant, Señor de la Demora">':svgEsc(k,s))+'<div class="grano"></div>'};
+const medalla=r=>{const c={común:'#c9bfd6',raro:'#6fd3ff',épico:'#ff6ad5',legendario:'#ffd319',muerte:'#ff2e4f'}[r]||'#c9bfd6';
+  return `<svg class="medalla" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="m${r}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="#3a2a55"/></linearGradient></defs><path d="M32 4 L56 16 L56 40 L32 60 L8 40 L8 16Z" fill="url(#m${r})" stroke="#0b0221" stroke-width="2"/>${r==='muerte'?'<path d="M24 22 L40 38 M40 22 L24 38" stroke="#0b0221" stroke-width="4" stroke-linecap="round"/>':'<path d="M22 32 Q32 18 42 32 Q32 46 22 32Z" fill="none" stroke="#0b0221" stroke-width="3"/><circle cx="32" cy="32" r="3" fill="#0b0221"/>'}</svg>`};
+
+/* ---------- motor ---------- */
+const $=id=>document.getElementById(id);
+const vista=n=>{for(const x of document.querySelectorAll('.vista'))x.classList.toggle('on',x.id==='v-'+n);window.scrollTo(0,0)};
+const gana=id=>{if(!S.t.includes(id))S.t.push(id);const g=lee(KT,[]);if(!g.includes(id)){g.push(id);graba(KT,g)}};
+const nuevo=h=>{S={h,esc:'niebla',hp:H[h].pg,max:H[h].pg,anios:0,huesped:0,ril:0,intentos:0,v:{},t:[],ult:null};ir('niebla')};
+const ir=id=>{const e=E[id];S.esc=id;if(e.al)e.al(S);if(e.muerte&&S.hp<=0){S.hp=0;return ir(e.muerte+'_fin'in E?e.muerte+'_fin':id)}if(e.fin)return terminar(e.fin);graba(KS,S);render()};
+E.arena_fin={img:'torre',fin:'arena',x:s=>P('La arena no se va. Sube por tus brazos, por tu cuello, y se lleva todo lo que encuentra. Clara mira para otro lado. Cuando la torre queda en silencio, en el piso hay un montón de arena gris y un reloj que nadie va a dar vuelta.')};
+const elige=c=>{if(c.fx)c.fx(S);S.ult=null;if(c.ti){const t=c.ti,mod=H[S.h].m[t.h],cd=typeof t.cd==='function'?t.cd(S):t.cd,ven=t.ven?t.ven(S):false,a=d(20),b=ven?d(20):0,dado=ven?Math.max(a,b):a,tot=dado+mod,ok=tot>=cd;
+  S.ult={h:t.h,a,b,ven,mod,tot,cd,ok};return ir(ok?t.ok:t.mal)}ir(c.ir)};
+const opciones=s=>(E[s.esc].o?E[s.esc].o(s):[]).filter(c=>(c.si===undefined||c.si)&&(!c.ex||c.ex===s.h));
+const render=()=>{const s=S,e=E[s.esc];vista('juego');pintar($('arte'),e.img,s);
+  $('barra').innerHTML=`<span>${N(s)}</span><span class="pg">PG <b>${s.hp}/${s.max}</b></span><span>Años cobrados <b>${s.anios}</b></span><span>Huésped <b>${s.huesped?'sí':'no'}</b></span><span class="sp"></span><button class="link" id="b-abandonar">Abandonar</button>`;
+  const u=s.ult;$('tirada').innerHTML=u?`<div class="tirada${u.ok?'':' mal'}">Tirada de ${HAB[u.h]}: ${u.ven?`${u.a} y ${u.b} con ventaja, `:''}${u.ven?Math.max(u.a,u.b):u.a} ${u.mod>=0?'+':'−'} ${Math.abs(u.mod)} = ${u.tot} contra CD ${u.cd}. ${u.ok?'Éxito.':'Fallo.'}</div>`:'';
+  $('titulo').textContent=e.t||'';$('texto').innerHTML=e.x(s);
+  $('opciones').innerHTML=opciones(s).map((c,i)=>{const cd=c.ti?(typeof c.ti.cd==='function'?c.ti.cd(s):c.ti.cd):0;return `<button class="op" data-i="${i}">${c.t}${c.ex?`<span class="etq ex">${H[c.ex].etq}</span>`:''}${c.ti?`<span class="etq ti">${HAB[c.ti.h]} · CD ${cd}${c.ti.ven&&c.ti.ven(s)?' · ventaja':''}</span>`:''}</button>`}).join('')};
+const cronica=(s,f)=>{const v=s.v,o=[];
+  o.push({tessa:'Tessa Brun, paladina de la Tijera Silenciosa, entró a Valdemora por orden de Ione Calvo, a buscar el hilo que sostenía al Señor de la Demora.',fina:'Fina Polvo, tinea de Merced, entró a Valdemora con media paga de la Tasadora y el encargo de robar un recuerdo.',ilda:'Ilda Marrás, devuelta del mar y clériga de Saelith, entró a Valdemora para contestar una carta que había tardado treinta y ocho años en llegar.'}[s.h]);
+  const m=[];if(v.hilos)m.push('sintió los hilos que subían desde cada cama hacia el castillo');if(v.cobro)m.push('le habló a un fraile muerto que le contó cómo cobraba el Novio');if(v.pista)m.push('encontró el cuaderno de un fraile muerto');if(v.perdono)m.push('leyó en un tapiz un mensaje que Liria había bordado ciento treinta años antes');if((v.tob||0)>=2)m.push('ayudó a un relojero canoso a pelear con un engranaje');if(v.ama)m.push('fue amable con Ama, la mensajera sin sombra');
+  if(m.length)o.push('En el valle '+m.join('; ')+'.');
+  const c=[];if(v.rechazo)c.push('Rechazó la primera invitación y pagó un año por el orgullo.');if(v.cocina)c.push('Subió por la pared norte y entró al castillo por la cocina.');if(v.juramento)c.push('En la mesa del Novio recitó el juramento que él había roto.');if(v.evid)c.push('Lo acusó con pruebas, y él tuvo que darle la razón.');if(v.trato===1)c.push('Aceptó darle un año de su vida a cambio del invierno de Remanso.');if(v.trato===0&&!v.oferta)c.push('Rechazó su trato.');if(v.oferta)c.push('Quiso comprarle un recuerdo y él le ofreció la torre.');
+  if(c.length)o.push(c.join(' '));
+  o.push(FINALES[f].cr);if(s.anios)o.push(`Valdemora le cobró ${s.anios} ${s.anios===1?'año':'años'}.`);
+  return o.map(x=>`<p>${x}</p>`).join('')};
+const terminar=f=>{const s=S,F=FINALES[f],e=E[f+'_fin']||E[s.esc];gana(f);if(F.muerte&&s.v.consejo&&f==='huesped')gana('lovio');
+  pintar($('arte-fin'),e.img||'valle',s);vista('fin');$('fin-titulo').textContent=F.t;$('fin-texto').innerHTML=(e.x?e.x(s):'')+(F.muerte?`<p style="color:#ff8aa8">${N(s)} murió.</p>`:'');
+  $('fin-trofeos').innerHTML=s.t.map(id=>`<div class="trofeo">${medalla(T[id].r)}<div><h3>${T[id].n}</h3><p>${T[id].d} · ${T[id].r}</p></div></div>`).join('');
+  const cr=cronica(s,f);$('fin-cronica').innerHTML=cr;$('fin-epitafio').textContent=F.ep;
+  const sal=lee(KH,[]);const hoy=new Date();sal.unshift({n:N(s),dsc:H[s.h].desc,f:F.t,ep:F.ep,cr,m:!!F.muerte,fe:`${hoy.getDate()}/${hoy.getMonth()+1}/${hoy.getFullYear()}`});graba(KH,sal.slice(0,40));
+  borra(KS);S=null};
+const verTrofeos=()=>{const g=lee(KT,[]);$('tr-cuenta').textContent=`${g.length} de ${Object.keys(T).length} conseguidos. Los trofeos se guardan en este navegador.`;
+  $('tr-lista').innerHTML=Object.entries(T).map(([id,t])=>{const si=g.includes(id);return `<div class="tr${si?'':' no'}">${medalla(t.r)}<div><b>${si?t.n:'Sin descubrir'}</b><span>${si?t.d:t.r==='muerte'?'Una forma de morir':'Un final o una hazaña'} · ${t.r}</span></div></div>`}).join('');$('c-trofeos').classList.add('on')};
+const verSalon=()=>{const sal=lee(KH,[]);$('salon').innerHTML=sal.length?sal.map(h=>`<article><h3>${h.n} — ${h.f}</h3><p class="meta">${h.dsc} · ${h.m?'murió':'sobrevivió'} · ${h.fe}</p>${h.cr}<p class="epitafio">${h.ep}</p></article>`).join(''):'<p style="color:var(--suave)">Todavía no hay heroínas en el salón. Cuando una termine su historia, viva o muerta, va a aparecer acá con su crónica.</p>';$('c-salon').classList.add('on')};
+const inicio=()=>{vista('inicio');$('b-seguir').hidden=!lee(KS,null)};
+$('heroes').innerHTML=Object.entries(H).map(([k,h])=>`<button class="heroe" data-h="${k}"><span class="ini">${h.nombre[0]}</span><h3>${h.nombre}</h3><p><b style="color:var(--ink)">${h.desc}.</b> ${h.res}</p></button>`).join('');
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.h)return nuevo(b.dataset.h);
+  if(b.classList.contains('op')){const c=opciones(S)[+b.dataset.i];if(c)elige(c);return}
+  if(b.id==='b-abandonar'){if(b.dataset.ok){borra(KS);S=null;return inicio()}b.dataset.ok=1;b.textContent='¿Seguro? Tocá de nuevo';return}
+  if(b.id==='b-seguir'){S=lee(KS,null);if(S&&E[S.esc])render();return}
+  if(b.id==='b-otra')return inicio();
+  if(b.id==='b-trofeos'||b.id==='b-trofeos2')return verTrofeos();
+  if(b.id==='b-salon'||b.id==='b-salon2')return verSalon();
+  if(b.id==='b-mapa')return $('c-mapa').classList.add('on');
+  if(b.hasAttribute('data-cerrar'))b.closest('.capa').classList.remove('on')});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')for(const c of document.querySelectorAll('.capa.on'))c.classList.remove('on')});
+window.claude?.hot?.snapshot?.(()=>({S}));
+const arranque=dt=>{if(dt&&dt.S&&E[dt.S.esc]){S=dt.S;render()}else inicio()};
+window.claude?.hot?.ready?window.claude.hot.ready(arranque):arranque(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
