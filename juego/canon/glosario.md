@@ -78,6 +78,12 @@ Ceniza Blanca (radicales de la Quemadura) · Clanes del Dobladillo · Colgantes 
 Consejo de la Médula · Consejo de las Cien Monedas · Desenredadores (clanes de las Marañas) · Imperio Hondo · Linajes de la Columna ·
 Reino Callado (la Felpa) · Reinos del Tuétano · Secretaría de la Obediencia · Señorío de las Islas Teñidas · Voz de los Ríos Negros
 
+## Costumbres y fiestas (`culturas`)
+
+Anfitrión, el (nombre enano de Ur-Thaal) · anudado (escritura de cuerdas de las Marañas) · contrato de afecto (unión mercedina) ·
+habla de manos (idioma de señas élfico) · ley de Haldor (hospitalidad de tres días) · "pagar la hebra" · "hebra ajena"
+Fiestas: Fiesta de los Retazos · Mediodía Largo · Noche del Corte · Noche Sin Sueño · Primera Pregunta · Sorteo de Maren · Vigilia de Temera
+
 ## Personajes
 
 - **Aldo Corve**: fundador del Imperio de las Murallas (412 d. R.). `historia`
