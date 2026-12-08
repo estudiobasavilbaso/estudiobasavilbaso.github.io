@@ -10,7 +10,8 @@
 - Canon: Urdamar, panteón (aprobados por el autor el 8/12/2026), religión, mapa de Vastela con boceto.
 
 ## Siguiente
-- CP2: esperando el mapa ilustrado y 2 o 3 imágenes de referencia del tono visual.
+- CP2: esperando el mapa ilustrado (brief en `diseno/brief-mapa.md`) y 2 o 3 imágenes de referencia del tono visual.
+- Regiones renombradas el 8/12 para evitar nombres genéricos; la geografía sigue los cuatro bordes de una tela.
 - Sesiones 8 a 11 (no dependen del mapa ilustrado): historia por eras, naciones, culturas.
 
 ## Pendiente del autor

@@ -6,6 +6,7 @@ Cada nombre nuevo que entra al canon se agrega acá en la misma sesión, en orde
 ## Cosmos y conceptos
 
 - **Borde, el**: costa este rota en el Desgarro; acantilado de hilos sobre el Mar sin Fondo. `mapa`
+- **Dobladillo, el**: borde norte; la tela doblada sobre sí misma, con una cara colgante que tapa el sol. `mapa`
 - **Cuatro Tinas, las**: planos elementales (Brasa, Sal, Barro, Viento). `00-urdamar`
 - **Desgarro, el**: guerra entre dioses que rompió la tela; un tercio del mundo cayó al Mar sin Fondo. `00-urdamar`
 - **Devanadera, la**: plano donde esperan las almas antes de reusarse; borra recuerdos. `00-urdamar`
@@ -18,6 +19,7 @@ Cada nombre nuevo que entra al canon se agrega acá en la misma sesión, en orde
 - **Nudos, los**: plano infernal de contratos; obra de Kesh. `00-urdamar`, `panteon`
 - **Orla, la**: borde deshilachado del mundo; plano feérico. `00-urdamar`
 - **Ovillo**: semiplano. `00-urdamar`
+- **Orillo, el**: borde oeste; línea luminosa e infranqueable más allá del Mar de Maren. `mapa`
 - **Patrón, el**: diseño completo de la tela, soñado por Oneira; tiene un final. `panteon`
 - **Puntadas, las**: cordilleras rectas del Remiendo. `mapa`
 - **Raído / zona raída**: lugar o persona gastados por la escasez de hilo. `00-urdamar`
@@ -53,10 +55,13 @@ Voz Sin Dueño · Yunques Rotos · Batidos · Cardenales del Cenit
 
 ## Lugares (`mapa`)
 
-Regiones: Ashkara · Borde · Columna · Fauces · Forro · Hilachas · Hondaroca · Ilvanor · Imperio de las Murallas · Invernia ·
-Lago Espejo · Ocumbra · República de Merced · Solanthe · Tierras Raídas · Valdemora
-Ciudades: Brasaviva · Castro Mora · Colgadero · Corvendal · Hielhorn · Hondaroca Mayor · Lumbre · Merced · Puerto Ahogo · Torre Lenta
-Ríos, mares y rutas: Calzada Imperial · Mar de las Hilachas · Mar de Maren · Mar Gris · Paso de la Costilla · Río Hebra · Río Lento
+Bordes del mundo: Borde (este) · Dobladillo (norte) · Hilachas (sur) · Orillo (oeste)
+Regiones: Columna · Dobladillo · Felpa · Forro · Hilachas · Imperio de las Murallas · Islas Teñidas · Lago de Ayer ·
+Marañas · Mediodía (Teocracia del Mediodía) · Quemadura (República de la Quemadura) · República de Merced · Tierras Raídas · Tuétano · Valdemora
+Ciudades: Bisagra · Brasaviva · Castro Mora · Colgadero · Corvendal · Lumbre · Merced · Puerto Ahogo · Torre Lenta · Vértebra Mayor
+Ríos, mares y rutas: Calzada Imperial · Mar Bajo el Pliegue · Mar de las Hilachas · Mar de Maren · Paso de la Costilla · Río Hebra · Río Lento
+Otros: Zurcido (lugar mal remendado por donde se ve o se cae al Revés)
+Descartados por genéricos (no usar): Invernia, Hielhorn, Fauces, Solanthe, Ilvanor, Ocumbra, Ashkara, Hondaroca, Lago Espejo, Mar Gris
 
 ## Reservados (nombres en uso en el plan, sin desarrollar)
 

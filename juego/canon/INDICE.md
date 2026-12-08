@@ -5,7 +5,7 @@
 | `00-urdamar.md` | Nombre del mundo, premisa, Ley del Hilo, calendario, planos, semiplanos, verdades por niveles, especies (resumen) |
 | `panteon.md` | 25 deidades en tres grupos (Tejedores, Hilados, Deshilados), secretos, relaciones, conflicto presente |
 | `religion.md` | Favor divino, precio de los milagros, iglesias, órdenes, herejías, cultos prohibidos, dominios y juramentos propuestos |
-| `mapa.md` | Continente Vastela: rasgos únicos, 16 regiones, 10 ciudades, ríos, mares, rutas |
+| `mapa.md` | Continente Vastela: los cuatro bordes de la tela, rasgos únicos, 16 regiones, 10 ciudades, ríos, mares, rutas |
 | `glosario.md` | Cada nombre propio en una línea, con su archivo. Consultar antes de crear un nombre |
 | `mapa-boceto.svg` / `.png` | Boceto de ubicaciones (referencia para el mapa ilustrado) |
 

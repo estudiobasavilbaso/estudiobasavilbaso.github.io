@@ -34,7 +34,7 @@ Los templos ricos pagan con hebras de fieles muertos que no devolvieron a Morvat
 ## 3. Iglesias de los Tejedores
 
 **Iglesia del Mediodía (Auren)**. Jerarquía estricta: el Sol Vivo (sumo pontífice, en Lumbre), doce Cardenales del Cenit,
-obispos, curas. Religión oficial en Solanthe, el Imperio de las Murallas y la República de Merced (en Merced, solo de nombre).
+obispos, curas. Religión oficial en el Mediodía, el Imperio de las Murallas y la República de Merced (en Merced, solo de nombre).
 - *Orden de la Lanzadera Ardiente*: inquisidores. Persiguen a Ashkel y a cualquiera que pregunte por el origen del hilo.
 - *Hermanas del Alba*: hospitalarias; las únicas del culto que dudan.
 - Herejía: los **Penitentes del Primer Día** creen que Auren cometió un pecado al principio del mundo y que debe confesarlo.
@@ -62,7 +62,7 @@ obispos, curas. Religión oficial en Solanthe, el Imperio de las Murallas y la R
 - *Los Batidos*: veteranos que pasaron por diez batallas; se dice que no pueden morir en combate.
 - Herejía: los **Yunques Rotos**, desertores que descubrieron que Brannoc se alimenta de los caídos.
 
-**La Academia de la Torre Lenta (Oneira)**. Escuela de magia, biblioteca y observatorio de sueños, en una isla del Lago Espejo.
+**La Academia de la Torre Lenta (Oneira)**. Escuela de magia, biblioteca y observatorio de sueños, en una isla del Lago de Ayer.
 Gobernada por el Claustro de los Nueve.
 - *Los Soñadores*: profetas que duermen por turnos para que siempre haya alguien soñando el Patrón.
 - Herejía: los **Lectores del Final** descifraron que el Patrón termina y preparan un mundo para después.
@@ -78,7 +78,7 @@ Gobernada por el Claustro de los Nueve.
 | Dunmar | Logias de caza | Caza ritual de condenados | Cazadores que empezaron a elegir presas inocentes |
 | Nocthea | Ninguna visible | Mercado de secretos nocturno en cada ciudad grande | Nocthea vende secretos de los dioses; algunos dioses lo saben |
 | Varn | Culto Cívico | Juramento de ciudadanía al Imperio | "Los Sin Muro": exiliados del Imperio |
-| Ashkel | Las Brasas | Clandestinas en casi todo el continente; religión oficial en Ashkara | Dentro de Ashkara: si la verdad se revela, ¿quién gobierna? |
+| Ashkel | Las Brasas | Clandestinas en casi todo el continente; religión oficial en la República de la Quemadura | Dentro de la Quemadura: si la verdad se revela, ¿quién gobierna? |
 | Temera | Monasterios de la Memoria | Monjes que memorizan vidas | "Los Olvidadores": quieren que la Devanadera borre todo |
 | Saelith | Hospicios de la Misericordia | Pobres, perseguidos por los templos que resucitan | No tienen: los persiguen por decir la verdad sobre el precio |
 | Orrun | Tribunal de Ceniza | Paladines-jueces itinerantes | Jueces que juzgan a los dioses |
