@@ -4,20 +4,24 @@ Decisión del autor (8/12/2026): estética moderna, neo ochentas, en la línea d
 (la identidad visual de Kavinsky como referencia de clima), aplicada a fantasía oscura de espada y brujería.
 Nada de pixel art. Reemplaza toda indicación anterior de pixel art o paleta EGA.
 
-## 1. La idea que lo justifica
+## 1. Retro, no futurista (corrección del autor, 8/12/2026)
 
-El synthwave no es un adorno pegado al mundo: en Urdamar encaja por la cosmología.
+El primer intento de mapa (`referencias/mapa-intento-01.png`) salió con estética de ciencia ficción: grilla tipo Tron,
+caminos que brillan como un circuito, cromo y marcos de neón. El autor lo rechazó por futurista.
 
-- **La grilla es la tela.** La grilla en perspectiva del outrun, la que se pierde en el horizonte, es la urdimbre y la trama del mundo.
-  Cuando la tela se ve, se ve como esa grilla de luz.
-- **La magia es neón.** Las hebras brillan como tubos de neón o líneas láser. Un conjuro tira de hilos de luz; un milagro enciende la grilla.
-  Cuanto más poder, más luz; cuanto más gastada la tela, más apagado el neón.
-- **El sol rayado es el sol de Auren visto a través del tejido**: el sol del synthwave, cortado en franjas horizontales, es literalmente la luz que pasa entre hilos.
-- **El cromo es lo divino y lo antiguo**: las letras de título, las armas de los dioses, la cicatriz de la Luna Remendada.
+Lo neo ochentas de Urdamar sale del **cine y las tapas de fantasía de los 80's** (las películas de espada y brujería, los cuentos de hadas
+oscuros, las novelas de bolsillo con tapa pintada a aerógrafo), pintados con la **paleta y la luz del synthwave**: atardeceres magenta,
+violeta y naranja, noches índigo, brillos de magia, grano de película. Lo que se toma del synthwave es el color y el clima, no la tecnología.
+
+- **Sí**: atardeceres rayados, cielos magenta y violeta, contraluces, niebla iluminada, brillo mágico, grano de película, pintura a aerógrafo.
+- **No**: grillas, circuitos, líneas que brillan como cables o redes, hologramas, cromo tecnológico, marcos de neón, interfaces.
+- **La magia brilla como fuego, luna o bioluminiscencia**, no como un tubo de neón. Las hebras del mundo se ven como hilos de luz cálida o fría, finos y orgánicos.
+- **La grilla de la tela** solo aparece en escenas mágicas puntuales (un conjuro que revela la tela, el Telar de los dioses), nunca en mapas ni paisajes comunes.
+- **El cromo** queda solo para el logo del juego.
 
 ## 2. Principios
 
-1. Fondo oscuro siempre (noche, penumbra, vacío). La luz viene del neón, del sol rayado y de la magia.
+1. Fondo oscuro siempre (noche, penumbra, vacío). La luz viene del atardecer, la luna, el fuego y la magia.
 2. Pintura digital con acabado de aerógrafo de los 80's: degradados suaves en cielos y metal, contornos limpios, contraste alto.
    Clima de tapa de novela de fantasía o de afiche de película de los 80's, con iluminación de neón.
 3. Grano de película o de VHS sutil, aberración cromática leve en los bordes. Nunca tanto que moleste la lectura.
@@ -77,12 +81,13 @@ Formato PNG o WebP de alta calidad. Sin texto dentro de las imágenes: los texto
 - **Título del juego**: letras cromadas con reflejo de horizonte, más una palabra en caligrafía de neón (al estilo de los afiches de los 80's).
   Se diseña cuando se cierre el nombre (CP6).
 - **Texto de lectura**: una tipografía limpia y legible, color hueso sobre noche profunda. La lectura larga manda: nada de neón en los párrafos.
-- **Interfaz**: paneles oscuros con bordes de línea fina en cian, botones que se encienden como neón al pasar el cursor, transiciones con
+- **Interfaz**: paneles oscuros con bordes finos de color cálido, botones que se iluminan suavemente al pasar el cursor, transiciones con
   barrido de VHS breve, líneas de escaneo opcionales (se pueden apagar).
 - **Música** (para más adelante): una banda sonora synthwave y darksynth es parte de la identidad; conviene un compositor del género.
 
 ## 7. Qué evitar
 
+- Todo lo que parezca ciencia ficción: grillas, circuitos, redes de líneas luminosas, cromo tecnológico, hologramas, marcos de neón.
 - Palmeras, autos, computadoras, delfines, bustos griegos: son los lugares comunes del synthwave y no pertenecen a Urdamar.
 - Neón en todo: si todo brilla, nada brilla. El neón marca magia, hebras, peligro y lo importante de cada imagen.
 - Fantasía genérica de videojuego moderno sin el sello de los 80's.
@@ -92,9 +97,11 @@ Formato PNG o WebP de alta calidad. Sin texto dentro de las imágenes: los texto
 
 Plantilla en inglés (funciona mejor); reemplazar lo que está entre corchetes:
 
-> [subject], dark fantasy, 1980s retro-futuristic synthwave aesthetic, neon magenta and cyan rim lighting, glowing neon threads in the air,
-> airbrushed 80s fantasy book cover painting, deep indigo night sky, [striped retro sun on the horizon | misty night], subtle VHS film grain,
-> slight chromatic aberration, high contrast, cinematic composition, no text, no lettering, no watermark
+> [subject], 1980s dark fantasy film poster, airbrushed 1980s fantasy paperback cover painting, synthwave sunset color palette
+> (magenta, violet, deep indigo, warm orange), dramatic backlight, magical glow like moonlight and firelight, atmospheric mist, film grain,
+> hand-painted, cinematic composition, no text, no lettering, no watermark
+
+Negativo: `futuristic, sci-fi, cyberpunk, neon grid, circuit board, glowing network lines, hologram, chrome, technology, digital interface, Tron, text, watermark`
 
 Para que todas las imágenes se vean de la misma familia: usar siempre la misma herramienta y, si la permite, una imagen de referencia de estilo
 (la primera que apruebes se convierte en la referencia de todas las demás).

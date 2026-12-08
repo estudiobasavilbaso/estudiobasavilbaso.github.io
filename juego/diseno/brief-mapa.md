@@ -14,18 +14,17 @@ para una edición de lujo. Como Urdamar es una tela, ese objeto tiene sentido de
 
 ## 2. Idea central
 
-Vastela es un pedazo de tela visto desde arriba, de noche, iluminado por su propia magia.
+Vastela es un pedazo de tela visto desde arriba, al anochecer, pintado como una tapa de fantasía de los 80's. Retro, no futurista
+(ver `direccion-de-arte.md`, punto 1): nada de grillas, circuitos ni líneas que brillen como cables.
 
-1. **La grilla es la tela.** Sobre el mar y en el cielo del vacío se ve la grilla de neón del outrun, cian y tenue:
-   es la urdimbre y la trama. Sobre la tierra casi no se ve; donde la tela está gastada (Tierras Raídas) se ve más, como si se transparentara.
+1. **El mapa está pintado sobre una tela oscura**, y la trama se ve en los bordes y donde la tierra está gastada (Tierras Raídas).
 2. **Los cuatro bordes son los bordes de una tela**:
-   - **Oeste, el Orillo**: más allá del mar, una franja recta de hilos de luz apretados, cian y blanca, que corta el mapa de arriba abajo.
+   - **Oeste, el Orillo**: más allá del mar, el horizonte termina en un orillo recto de tela tejida apretada, con un brillo pálido.
    - **Norte, el Dobladillo**: la tierra se curva hacia arriba y vuelve por encima. Se ve el pliegue enrollado y, encima, la cara de atrás
-     de la tela colgando boca abajo, en violeta oscuro, proyectando sombra sobre una región de escarcha azul y auroras de neón.
-   - **Este, el Borde**: la tierra termina en un corte irregular; los hilos cortados cuelgan como cables de neón magenta
-     hacia un vacío negro, con la grilla perdiéndose en perspectiva hacia abajo.
-   - **Sur, las Hilachas**: la costa se abre en islas cada vez más chicas, unidas por hebras rosas brillantes; las últimas islas son solo hilos de luz.
-3. **Lo que hay en el mundo sale de la tela**: la cordillera central es un esqueleto; las cordilleras del sur son costuras rectas de luz;
+     de la tela colgando boca abajo, en violeta oscuro, proyectando sombra sobre una región de escarcha azul y auroras tenues.
+   - **Este, el Borde**: la tierra termina en un corte irregular; los hilos cortados cuelgan hacia un vacío oscuro y neblinoso, sin fondo.
+   - **Sur, las Hilachas**: la costa se abre en islas cada vez más chicas, unidas por hebras finas que brillan con la luz del atardecer; las últimas islas son solo marañas de hilo.
+3. **Lo que hay en el mundo sale de la tela**: la cordillera central es un esqueleto; las cordilleras del sur son costuras rectas;
    un bosque parece terciopelo; una región es una marca de quemado.
 
 ## 3. Composición
@@ -35,8 +34,9 @@ Vastela es un pedazo de tela visto desde arriba, de noche, iluminado por su prop
 - Respetar las posiciones del boceto (coordenadas en `canon/mapa.md`). Las formas pueden cambiar; el orden de los lugares, no.
 - Vista cenital con un leve relieve pintado (montañas y bosques con volumen y luz lateral), no plano.
 - Las ciudades se marcan como puntos de luz cálida (ámbar o amarillo), visibles desde lejos, como ciudades vistas de noche desde el aire.
-- Decoración, sin texto: arriba a la derecha, sobre el vacío, la **Luna Remendada**, grande, con su cicatriz de cromo brillante;
-  abajo a la izquierda, una **rosa de los hilos** de cromo (un huso con cuatro hebras de neón hacia los cuatro bordes); un marco fino de línea de neón.
+- Cielo y decoración, sin texto: a la derecha, sobre el vacío, sale la **Luna Remendada**, grande, con su cicatriz plateada;
+  a la izquierda, un atardecer rayado de los 80's sobre el horizonte del oeste, reflejado en el mar. Abajo a la izquierda, una **rosa de los hilos**
+  (un huso de madera con cuatro hebras hacia los cuatro bordes). Marco ornamental bordado con hilo.
 
 ## 4. Color del mapa
 
@@ -45,62 +45,47 @@ Paleta de `direccion-de-arte.md`. Asignación:
 | Elemento | Color |
 |---|---|
 | Fondo, mar profundo, vacío | Noche profunda e índigo |
-| Grilla de la tela, el Orillo, ríos | Cian neón |
+| El Orillo, ríos | Azul y celeste pálido |
 | Tierra | Verdes y violetas oscuros, con luz de luna |
 | La Columna | Hueso con brillos cromados |
 | Islas Teñidas | Mar rojo sangre y dorado |
 | La Quemadura | Negro con vetas naranja y rojo incandescente |
 | El Mediodía | Campos dorados bajo un resplandor amarillo |
 | La Felpa | Verde profundo y morado, bioluminiscencia cian tenue |
-| Valdemora | Niebla gris violeta con neón que parpadea |
-| Tierras Raídas | Desaturado, la grilla cian se transparenta |
-| Hilos del Borde y de las Hilachas | Magenta y rosa neón |
+| Valdemora | Niebla gris violeta con luces de faroles que parpadean |
+| Tierras Raídas | Desaturado; se ve la trama de la tela gastada |
+| Hilos del Borde y de las Hilachas | Rosa y magenta con la luz del atardecer |
 | Dobladillo | Azul eléctrico, blanco escarcha, auroras violetas |
 
 ## 5. Región por región
 
 | Región | Qué tiene que verse | Qué evitar |
 |---|---|---|
-| El Dobladillo | Penumbra bajo el pliegue; escarcha; cascadas finas que suben hacia la cara colgante; la Bisagra donde el pliegue casi toca el suelo, con una escalera de luz hacia arriba | Montañas nevadas genéricas |
+| El Dobladillo | Penumbra bajo el pliegue; escarcha; cascadas finas que suben hacia la cara colgante; la Bisagra donde el pliegue casi toca el suelo, con una escalera hacia arriba | Montañas nevadas genéricas |
 | Islas Teñidas | Islas volcánicas negras en un mar rojo y dorado, como si sangrara; un cráneo divino semihundido | Dragones volando |
-| Imperio de las Murallas | Campo dividido en cuadros perfectos por murallas con luces; canales rectos; Corvendal como siete anillos concéntricos iluminados | Castillos de cuento |
+| Imperio de las Murallas | Campo dividido en cuadros perfectos por murallas; canales rectos; Corvendal como siete anillos concéntricos iluminados | Castillos de cuento |
 | Merced | Ciudad portuaria densa y muy iluminada en la boca del río Hebra, con barcos | |
 | Lago de Ayer | Lago negro y quieto con un cielo distinto reflejado (otra hora, otra luna); torre en una isla | |
 | La Columna | Espinazo de norte a sur: vértebras de hueso, costillas que bajan a los valles, una cuenca de ojo vacía | Cordillera marrón común |
 | El Tuétano | Bocas de mina en los huesos, luz ámbar adentro | |
 | Valdemora | Valle de niebla con un borde de puntadas mal hechas alrededor (es un zurcido); Castro Mora asomando | Murciélagos, lunas rojas |
-| Tierras Raídas | Zona sin color donde la grilla se transparenta; ruinas que se repiten iguales | Desierto de arena |
+| Tierras Raídas | Zona sin color donde se ve la trama de la tela gastada; ruinas que se repiten iguales | Desierto de arena |
 | La Quemadura | Mancha negra con forma de plancha apoyada; vetas incandescentes; Brasaviva en el centro | Dunas, palmeras |
 | El Mediodía | Campos dorados en rayos que apuntan a Lumbre; catedral muy brillante | |
 | La Felpa | Copas redondas y blandas como terciopelo, sin claros; puntos de bioluminiscencia | Árboles repetidos como iconos |
-| Las Marañas | Lianas de luz que bajan de los hilos cortados del Borde y se enredan sobre ríos negros; una pirámide sin entrada | Selva genérica |
+| Las Marañas | Lianas de hilo que bajan de los hilos cortados del Borde y se enredan sobre ríos negros; una pirámide sin entrada | Selva genérica |
 | Las Hilachas | Islas cada vez más finas, hebras rosas que las unen, las últimas islas hechas solo de hilo | |
-| El Borde | Corte irregular, cables de neón colgando, pueblos de cuerdas iluminados (Colgadero) en el acantilado | Agua en el vacío |
-| Las Puntadas | Cordillera recta del sur, con puntadas de luz regulares | |
+| El Borde | Corte irregular, hilos cortados colgando, pueblos de cuerdas con faroles (Colgadero) en el acantilado | Agua en el vacío |
+| Las Puntadas | Cordillera recta del sur, con puntadas regulares | |
 
 ## 6. Lista de control para aprobarlo
 
 - [ ] 2560 × 1600, PNG, sin texto ni firma.
-- [ ] Se reconoce el estilo neo ochentas (noche, neón, cromo, grano) sin caer en palmeras, autos o soles en cada rincón.
+- [ ] Se reconoce el estilo neo ochentas (atardecer magenta y violeta, pintura a aerógrafo, grano) y nada parece ciencia ficción.
 - [ ] Los cuatro bordes se reconocen sin explicación.
 - [ ] La Columna se lee como un esqueleto.
 - [ ] Las 10 ciudades están en sus posiciones y se ven como puntos de luz.
 
-## 7. Instrucción para generadores de imágenes (en inglés, que funciona mejor)
+## 7. Instrucción para generadores de imágenes (versión 2, retro y no futurista)
 
-Usar `mapa-boceto.png` como imagen de referencia de composición, si la herramienta lo permite. Puede hacer falta generar por partes
-(el continente, el pliegue del norte, el Borde) y unir.
-
-> Top-down fantasy world map at night, 1980s retro-futuristic synthwave aesthetic, dark fantasy, airbrushed painting, deep indigo and black,
-> neon cyan perspective grid faintly visible over the sea like woven warp and weft threads, no text, no labels, no watermark.
-> The continent is a piece of woven cloth seen from above. West: beyond the sea, a straight vertical band of glowing cyan and white threads.
-> North: the land curls upward and folds back over itself, the underside of the cloth hangs upside down above the northern lands in dark violet,
-> casting shadow over a frosty region with neon auroras and thin waterfalls flowing upward. East: the land ends in a ragged torn edge, cut threads
-> hang like glowing magenta neon cables into a black void with a grid fading downward. South: the coast frays into smaller islands linked by glowing
-> pink threads, the last islands made only of light threads. A long north-south mountain range shaped like a giant's skeleton spine with bone vertebrae
-> and ribs. A perfectly straight seam-like mountain range across the south with glowing stitches. A velvet-like dark purple and green forest with
-> bioluminescent dots in the southwest. A black burn mark shaped like a clothing iron with glowing orange veins east of center. A colorless worn steppe
-> where the cyan grid shows through. A misty valley with badly stitched edges in the northeast. Black volcanic islands in a blood-red and gold sea in the northwest.
-> Square fields divided by lit walls and straight canals, a city of seven glowing concentric rings. Cities as warm amber points of light.
-> A big patched moon with a shining chrome scar in the top right over the void, a chrome spindle compass with four neon threads in the bottom left,
-> thin neon frame. Subtle VHS grain, slight chromatic aberration. 16:10.
+Ver el texto vigente en el chat del 8/12/2026 y en `../referencias/prompt-mapa-v2.txt`.

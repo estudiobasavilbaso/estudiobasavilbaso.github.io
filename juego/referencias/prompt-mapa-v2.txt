@@ -1,0 +1,30 @@
+PROMPT LARGO
+
+Hand-painted fantasy world map seen from above at dusk, in the style of a 1980s dark fantasy film poster and an airbrushed 1980s fantasy paperback cover. Synthwave sunset color palette: magenta, violet, deep indigo and warm orange, soft film grain. The map is painted on a large piece of dark woven cloth; the fabric weave is visible at the edges. Old-world, magical, nostalgic, not futuristic. No text, no labels, no letters.
+
+West: a dark sea; on the far horizon the world ends in a straight, tightly woven edge of fabric, like the finished selvage of a cloth, with a pale soft glow. A striped 1980s sunset sits low on the western horizon, its colors reflected on the water.
+North: the land curls upward and folds back over itself like a giant fabric hem; the underside of the cloth hangs upside down above the northern lands in dark violet, casting a long shadow over a frosty twilight region with faint auroras; thin waterfalls flow upward into the fold.
+East: the land ends in a ragged torn edge; loose cut threads hang down into a dark misty void with no bottom.
+South: the coast frays into smaller and smaller islands connected by fine threads that catch the sunset light; the last islands are only tangles of thread.
+
+Center: a long north-south mountain range shaped like the skeleton spine of a dead giant, bone-white vertebrae and ribs descending into the valleys.
+South: a perfectly straight mountain range like a stitched seam across the land.
+Southwest: a dense forest like dark purple and green velvet, soft rounded canopy.
+East of center: a black scorched burn mark on the land, with slow embers glowing orange in the cracks.
+East: a faded colorless steppe where the land looks worn thin like old fabric, with repeating ruins.
+Northeast: a valley drowned in grey-violet mist, with badly stitched edges around it, a dark gothic castle barely visible in the fog.
+Northwest: black volcanic islands in a blood-red and gold sea.
+West-center: square fields divided by stone walls and straight canals, a walled capital of seven concentric rings.
+Center-west: a still black lake reflecting a different sky, a lonely tower on an island.
+Southeast: a jungle of tangled thread-like vines over black rivers.
+Cities are small painted towns with warm lit windows. Roads are faint painted paths, not glowing.
+
+Sky and decoration: a huge patched moon with a silver scar rising over the void on the right. In the bottom left, a compass rose made of an old wooden spindle with four threads. An ornamental border embroidered with thread. Aspect ratio 16:10.
+
+NEGATIVO
+
+futuristic, sci-fi, cyberpunk, neon grid, grid lines, circuit board, glowing network lines, glowing roads, hologram, chrome, metal technology, digital interface, Tron, laser, text, letters, labels, watermark, signature, pixel art, flat vector
+
+PROMPT CORTO (Midjourney)
+
+hand-painted fantasy world map seen from above at dusk, 1980s dark fantasy film poster, airbrushed 80s fantasy paperback cover, synthwave sunset palette magenta violet indigo orange, painted on dark woven cloth, north edge folds over itself like a giant fabric hem casting shadow on frosty land, east edge torn with loose threads hanging into a misty void, south coast fraying into islands linked by threads, central mountains shaped like a giant skeleton spine, velvet purple forest, black scorched burn mark with embers, misty valley with gothic castle, blood-red sea with volcanic islands, walled city of seven rings, lake with lone tower, striped 80s sunset on the western sea, patched moon with silver scar, film grain, no text --ar 16:10 --no futuristic, sci-fi, neon grid, circuit, glowing lines, chrome, hologram, text
