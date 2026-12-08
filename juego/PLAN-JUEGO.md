@@ -6,6 +6,16 @@
 
 ---
 
+## 0. Decisiones del autor (8/12/2026)
+
+- Base SRD 5.2, con mucha más variedad propia. Meta: **16 especies propias** con linajes (25 en total con las del SRD)
+  y **4 subclases propias por clase** (60 en total con las del SRD). Propuesta extra: una clase propia, el *Hilandero*,
+  que manipula las hebras del mundo (ocupa el lugar del artífice, que no está en el SRD).
+- Idioma: solo español por ahora; el inglés, como traducción después de la versión 1.0.
+- Repositorio: uno nuevo y privado para el juego. Mientras tanto, el trabajo vive en `juego/`, en una rama que no se publica.
+- Tono mixto según la aventura. Señas de identidad: villanos (la principal), profundidad psicológica, decisiones
+  difíciles con sacrificios necesarios, puzzles, complejidad social, mundo elaborado.
+
 ## 1. Qué vamos a construir
 
 Un juego de rol de texto con ilustraciones (paisajes, castillos, enemigos, PNJ), jugable en el navegador, con estética de computadora de los 80's
