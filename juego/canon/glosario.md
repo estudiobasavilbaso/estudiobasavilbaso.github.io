@@ -71,9 +71,27 @@ Hechos: Colegio del Cenit (elige al Sol Vivo) · Noche Sin Sueño (1046) · Pact
 Revolución de la Quemadura (1031) · Tratado de la Moneda (488)
 Otros: *hilado* (escritura élfica antigua, letras tejidas)
 
+## Naciones y grupos (`naciones`)
+
+Antípodas (pueblo de la cara colgante del Dobladillo) · Casa de la Costilla · Casa de la Vértebra Alta · Casa del Ojo · Casa del Talón ·
+Ceniza Blanca (radicales de la Quemadura) · Clanes del Dobladillo · Colgantes del Borde · Confederación de las Hilachas ·
+Consejo de la Médula · Consejo de las Cien Monedas · Desenredadores (clanes de las Marañas) · Imperio Hondo · Linajes de la Columna ·
+Reino Callado (la Felpa) · Reinos del Tuétano · Secretaría de la Obediencia · Señorío de las Islas Teñidas · Voz de los Ríos Negros
+
 ## Personajes
 
 - **Aldo Corve**: fundador del Imperio de las Murallas (412 d. R.). `historia`
+- **Casiano III**: Sol Vivo desde 1040, 31 años, orador; en secreto, un hueco. `naciones`
+- **Elegidora Tervina**: sacerdotisa de Grisna del Dobladillo, 70 años. `naciones`
+- **Ezequiel Tandar**: Notario Mayor de Kesh en Merced. `naciones`
+- **Merla Quist**: Sorteadora de Puerto Ahogo; arregla el sorteo de Maren. `naciones`
+- **Osa Brenn**: Primera Voz de Merced, mediana banquera. `naciones`
+- **Ostrem II**: rey enano del Tuétano, 212 años. `naciones`
+- **Ovelin**: reina del Reino Callado. `naciones`
+- **Rauko Tinto**: Almirante de las Islas Teñidas, dracónido que no envejece. `naciones`
+- **Secretario Primero**: jefe sin rostro del Imperio Hondo. `naciones`
+- **Severa Corve**: emperatriz de las Murallas, 61 años. `naciones`
+- **Yara Fenn**: Ciudadana Primera de la Quemadura, tiefling. `naciones`
 - **Ilario Vant**: Señor de la Demora, *el Novio*; villano de Valdemora, ex caballero de la Tijera Silenciosa. `campanas/gotica/villano-boceto`
 - **Liria Vant**: esposa de Ilario; duerme en Castro Mora y despierta una noche por año. `campanas/gotica/villano-boceto`
 
