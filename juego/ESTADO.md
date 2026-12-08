@@ -12,7 +12,7 @@
 ## Siguiente
 - CP2 cumplido: mapa provisorio (`referencias/mapa-intento-04.jpg`) y referencia de estilo (`campanas/gotica/img/gotica-pnj-01.jpg`).
 - Regiones renombradas el 8/12 para evitar nombres genéricos; la geografía sigue los cuatro bordes de una tela.
-- En curso, a pedido del autor (8/12): demo jugable del comienzo de la campaña gótica (Valdemora), en `demo/`.
+- Hecho (8/12): demo jugable de la campaña gótica (Valdemora) en `demo/`, publicada como artefacto privado: https://claude.ai/artifact/HaMDfVG7Ss81apptwGooCs. Tiene 3 heroínas, unas 55 escenas, 12 finales (3 de muerte) y 16 trofeos. Falta la devolución del autor.
 - Después: sesiones 15 y 16, subclases propias (4 por clase, 7 dominios de clérigo) y la clase Hilandero.
 
 ## Pendiente del autor
