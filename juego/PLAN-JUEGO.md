@@ -1,4 +1,4 @@
-# PLAN MAESTRO — Juego de rol de texto (mundo propio, estilo 80's, reglas 5.5e)
+# PLAN MAESTRO — Juego de rol de texto (mundo propio, estética neo ochentas, reglas 5.5e)
 
 > Nombre de trabajo del proyecto: **"PROYECTO GRIMORIO"** (provisorio, se elige en la sesión 2).
 > Fecha del plan: 8/12/2026 (revisado el mismo día: modelo de librojuego). Duración: **80 sesiones**, 7 checkpoints.
@@ -18,8 +18,8 @@
 
 ## 1. Qué vamos a construir
 
-Un juego de rol de texto con ilustraciones (paisajes, castillos, enemigos, PNJ), jugable en el navegador, con estética de computadora de los 80's
-(pantalla de fósforo o paleta EGA de 16 colores, ilustraciones pixel art, tipografía de terminal),
+Un juego de rol de texto con ilustraciones (paisajes, castillos, enemigos, PNJ), jugable en el navegador, con estética neo ochentas
+(synthwave aplicado a fantasía oscura: noche, neón, cromo, grano de película; ver `diseno/direccion-de-arte.md`),
 ambientado en un mundo original con:
 
 - **Panteón** de 20 a 30 deidades con agendas propias, rivalidades, dogmas y herejías.
@@ -99,7 +99,7 @@ finales distintos sin escribir millones de páginas se combinan estas técnicas:
   el navegador y se puede llevar a Unity para Steam y móviles. Los dados y el combate los resuelve el motor en JavaScript.
 - **Herramientas de control**: un verificador automático que recorre cada campaña y avisa de escenas sin salida,
   finales inalcanzables, variables que nunca se usan e imágenes faltantes.
-- **Interfaz 80's**: pantalla de texto con efecto CRT, paleta EGA, ilustración de cada escena importante (paisajes, castillos, enemigos, PNJ),
+- **Interfaz neo ochentas**: paneles oscuros con líneas de neón, texto de lectura limpio, ilustración de cada escena importante (paisajes, castillos, enemigos, PNJ),
   mapa navegable, hoja de personaje estilo ficha impresa.
 - **Repositorio propio y privado** para el juego (este repo es la web del estudio y no conviene mezclarlo).
 
@@ -157,7 +157,7 @@ sesiones y el contenido sale en oleadas: primero una versión 1.0 que se pueda v
 | 4. Facciones e intrigas | 12–13 | Sociedades secretas, conspiraciones, red de secretos | |
 | 5. Reglas | 14–16 | Creación de personaje (SRD 5.2 + subclases y especies propias), tiradas, combate, conjuros, bestiario base | |
 | 6. Sistema de estado y social | 17–18 | Variables de reputación, favor divino, relaciones con PNJ y su psicología, plantillas de escenas sociales | |
-| 7. Motor e interfaz | 19–23 | Prototipo jugable: pantalla 80's, imágenes, ficha, mapa, guardado, motor Ink, verificador | **CP3**: arte de interfaz y retratos de prueba |
+| 7. Motor e interfaz | 19–23 | Prototipo jugable: interfaz neo ochentas, imágenes, ficha, mapa, guardado, motor Ink, verificador | **CP3**: arte de interfaz y retratos de prueba |
 | 8. Campaña inicial (corta) | 24–25 | Primera aventura completa y jugable, de punta a punta | **CP4**: la jugás y me das tu opinión; imágenes de la campaña |
 | 9. Inicios de campaña | 26–27 | 10 inicios jugables que conectan con las campañas | |
 | 10. Campañas insignia 1–4 | 28–51 | 4 campañas grandes (horror gótico, megadungeon del mago loco, intriga urbana, guerra de dioses) | **CP5**: imágenes de cada una, a medida que avanzan |
@@ -189,7 +189,7 @@ sesión nueva retome sin releer todo (ahorro de tokens).
 **¿Es novedoso?** Los librojuegos digitales existen (*Sorcery!*, *Fighting Fantasy*, *Choice of Games*,
 *Fallen London*). El diferencial está en la combinación: un mundo propio muy profundo con dioses y naciones
 que cambian entre campañas, reglas 5.5e con todas las clases, muchos finales realmente distintos por campaña,
-ilustración de los 80's y español como idioma nativo. En español casi no hay competencia de este tipo.
+estética neo ochentas y español como idioma nativo. En español casi no hay competencia de este tipo.
 
 ## 8. Checkpoints: qué te voy a pedir
 
@@ -204,8 +204,7 @@ Para cada campaña te entrego una **lista de imágenes** (`imagenes.md`) con có
 enemigo, PNJ, objeto), descripción, encuadre y paleta. Vos las generás o encargás, me las mandás con ese
 código como nombre de archivo y yo las integro.
 
-Especificación base para las imágenes (se ajusta en CP2): paleta EGA de 16 colores o paleta limitada propia,
-resolución lógica de 320×200 escalada, PNG sin compresión con pérdida.
+Especificación de las imágenes: `diseno/direccion-de-arte.md` (estilo, paleta, tamaños por tipo, instrucción base para generadores).
 
 ## 9. Cómo trabajo solo y en loop
 

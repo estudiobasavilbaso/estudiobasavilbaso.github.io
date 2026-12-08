@@ -9,8 +9,9 @@ Estas reglas mandan sobre cualquier sesión. Si una sesión nueva retoma el trab
 2. Reglas: base SRD 5.2 (CC-BY-4.0) con mucha más variedad propia de especies y subclases.
 3. Idioma: español rioplatense neutro de narración (tercera o segunda persona según la escena; nada de "vosotros").
    Inglés más adelante, como traducción de texto terminado.
-4. Tono: mixto, cambia con cada aventura (horror, comedia, épica, intriga).
-5. Señas de identidad, en este orden: villanos, profundidad psicológica, decisiones difíciles con
+4. Estética: neo ochentas (`diseno/direccion-de-arte.md`); nada de pixel art.
+5. Tono: mixto, cambia con cada aventura (horror, comedia, épica, intriga).
+6. Señas de identidad, en este orden: villanos, profundidad psicológica, decisiones difíciles con
    sacrificios necesarios, puzzles, complejidad social, mundo elaborado (facciones, naciones, dioses, planos, semiplanos).
 
 ## 2. Canon

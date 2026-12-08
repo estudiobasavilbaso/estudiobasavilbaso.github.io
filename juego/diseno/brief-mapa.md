@@ -1,114 +1,106 @@
 # Brief del mapa ilustrado de Vastela
 
-Para quien dibuje o genere el mapa. Canon de referencia: `../canon/mapa.md`. Guía de posiciones: `../canon/mapa-boceto.png`.
+Para quien dibuje o genere el mapa. Canon: `../canon/mapa.md`. Posiciones: `../canon/mapa-boceto.png`.
+Estilo general: `direccion-de-arte.md` (neo ochentas de fantasía).
 
 ## 1. Entregables
 
-**A. Mapa del juego (obligatorio).** Pixel art, 1280 × 800 px (dibujado a 640 × 400 y escalado ×2 sin suavizar). PNG.
+**A. Mapa del juego (obligatorio).** Pintura digital, 2560 × 1600 px (16:10), PNG.
 **Sin ningún texto**: los nombres los pongo yo en el juego, con la tipografía de la interfaz, para poder traducirlos,
-moverlos y marcar lugares descubiertos. Los generadores de imágenes además escriben mal las letras.
+moverlos y marcar los lugares descubiertos. Los generadores de imágenes además escriben mal las letras.
 
-**B. Mapa de tela (opcional, para más adelante).** Versión ilustrada de alta resolución pensada para imprimir sobre tela
-y venderla con una edición de lujo. En los 80's, algunos juegos de rol de computadora venían con un mapa de tela en la caja;
-como Urdamar es una tela, ese objeto tiene sentido dentro del mundo.
+**B. Mapa de tela (opcional, para más adelante).** Versión para imprimir sobre tela negra, con tintas fluorescentes,
+para una edición de lujo. Como Urdamar es una tela, ese objeto tiene sentido dentro del mundo.
 
 ## 2. Idea central
 
-Vastela es un pedazo de tela visto desde arriba. Que se note en tres cosas:
+Vastela es un pedazo de tela visto desde arriba, de noche, iluminado por su propia magia.
 
-1. **Los cuatro bordes son los bordes de una tela**:
-   - **Oeste, el Orillo**: más allá del mar, una franja recta y luminosa de hilos apretados, con un dibujo tejido regular. Es el borde que no se deshace.
-   - **Norte, el Dobladillo**: la tela se curva hacia arriba y vuelve por encima de la tierra. Se ve el pliegue enrollado y, encima,
-     la cara de atrás de la tela colgando boca abajo: tierra con colores más oscuros e invertidos, que proyecta sombra sobre el norte.
-   - **Este, el Borde**: la tierra termina en un corte irregular, con hilos cortados que cuelgan hacia un vacío gris sin reflejos ni textura.
-   - **Sur, las Hilachas**: la costa se abre en islas cada vez más chicas, unidas por hebras; las últimas son solo hilos sueltos.
-2. **La trama aparece en la textura**: el tramado de píxeles (dithering ordenado) del mar y de las llanuras puede imitar
-   un tejido de urdimbre y trama. Sutil: se tiene que descubrir al mirar de cerca.
-3. **Lo que hay en el mundo sale de la tela**: la cordillera central es un esqueleto; las cordilleras del sur son costuras rectas;
+1. **La grilla es la tela.** Sobre el mar y en el cielo del vacío se ve la grilla de neón del outrun, cian y tenue:
+   es la urdimbre y la trama. Sobre la tierra casi no se ve; donde la tela está gastada (Tierras Raídas) se ve más, como si se transparentara.
+2. **Los cuatro bordes son los bordes de una tela**:
+   - **Oeste, el Orillo**: más allá del mar, una franja recta de hilos de luz apretados, cian y blanca, que corta el mapa de arriba abajo.
+   - **Norte, el Dobladillo**: la tierra se curva hacia arriba y vuelve por encima. Se ve el pliegue enrollado y, encima, la cara de atrás
+     de la tela colgando boca abajo, en violeta oscuro, proyectando sombra sobre una región de escarcha azul y auroras de neón.
+   - **Este, el Borde**: la tierra termina en un corte irregular; los hilos cortados cuelgan como cables de neón magenta
+     hacia un vacío negro, con la grilla perdiéndose en perspectiva hacia abajo.
+   - **Sur, las Hilachas**: la costa se abre en islas cada vez más chicas, unidas por hebras rosas brillantes; las últimas islas son solo hilos de luz.
+3. **Lo que hay en el mundo sale de la tela**: la cordillera central es un esqueleto; las cordilleras del sur son costuras rectas de luz;
    un bosque parece terciopelo; una región es una marca de quemado.
 
 ## 3. Composición
 
-- Horizontal. El continente ocupa el 75 % del ancho. Mar de Maren y Orillo a la izquierda (10 %), vacío gris a la derecha (12 %).
+- Horizontal. El continente ocupa el 75 % del ancho. Mar de Maren y Orillo a la izquierda, vacío a la derecha.
 - El pliegue del norte ocupa la franja superior (15 % del alto); las Hilachas, la franja inferior.
-- Respetar las posiciones del boceto (coordenadas x, y de 0 a 100 en `canon/mapa.md`). Las formas pueden cambiar; el orden de los lugares, no.
-- Decoración de época, sin texto: marco de borde tejido con una lanzadera en cada esquina; arriba a la derecha, sobre el vacío,
-  la **Luna Remendada** con su cicatriz plateada; abajo a la izquierda, una **rosa de los hilos** (un huso con cuatro hebras hacia los cuatro bordes) en lugar de rosa de los vientos.
+- Respetar las posiciones del boceto (coordenadas en `canon/mapa.md`). Las formas pueden cambiar; el orden de los lugares, no.
+- Vista cenital con un leve relieve pintado (montañas y bosques con volumen y luz lateral), no plano.
+- Las ciudades se marcan como puntos de luz cálida (ámbar o amarillo), visibles desde lejos, como ciudades vistas de noche desde el aire.
+- Decoración, sin texto: arriba a la derecha, sobre el vacío, la **Luna Remendada**, grande, con su cicatriz de cromo brillante;
+  abajo a la izquierda, una **rosa de los hilos** de cromo (un huso con cuatro hebras de neón hacia los cuatro bordes); un marco fino de línea de neón.
 
-## 4. Paleta
+## 4. Color del mapa
 
-La paleta EGA de 16 colores, sin colores fuera de ella:
+Paleta de `direccion-de-arte.md`. Asignación:
 
-| Hex | Uso |
+| Elemento | Color |
 |---|---|
-| `#000000` | Contornos, la Quemadura, sombras |
-| `#0000AA` | Mar profundo |
-| `#5555FF` | Mar costero, ríos, Lago de Ayer |
-| `#55FFFF` | El Orillo, reflejos, hielo del Dobladillo |
-| `#00AA00` | Tierra fértil |
-| `#55FF55` | Pastos claros, brillos del bosque |
-| `#00AAAA` | Las Hilachas, hebras entre islas |
-| `#AA5500` | La Columna, caminos, tierra seca |
-| `#FFFF55` | El Mediodía, la luna, luces de ciudades |
-| `#FFFFFF` | Hueso de la Columna, costuras, escarcha |
-| `#AAAAAA` | Tierras Raídas, niebla de Valdemora |
-| `#555555` | El vacío del Mar sin Fondo, la cara colgante del pliegue |
-| `#AA0000` | Islas Teñidas, vetas de fuego en la Quemadura |
-| `#FF5555` | Mar teñido de las Islas Teñidas |
-| `#AA00AA` | La Felpa (sombras moradas), Zurcidos |
-| `#FF55FF` | Hilos sueltos de las Marañas y de la Orla |
+| Fondo, mar profundo, vacío | Noche profunda e índigo |
+| Grilla de la tela, el Orillo, ríos | Cian neón |
+| Tierra | Verdes y violetas oscuros, con luz de luna |
+| La Columna | Hueso con brillos cromados |
+| Islas Teñidas | Mar rojo sangre y dorado |
+| La Quemadura | Negro con vetas naranja y rojo incandescente |
+| El Mediodía | Campos dorados bajo un resplandor amarillo |
+| La Felpa | Verde profundo y morado, bioluminiscencia cian tenue |
+| Valdemora | Niebla gris violeta con neón que parpadea |
+| Tierras Raídas | Desaturado, la grilla cian se transparenta |
+| Hilos del Borde y de las Hilachas | Magenta y rosa neón |
+| Dobladillo | Azul eléctrico, blanco escarcha, auroras violetas |
 
 ## 5. Región por región
 
 | Región | Qué tiene que verse | Qué evitar |
 |---|---|---|
-| El Dobladillo | Penumbra azulada bajo el pliegue; escarcha blanca; cascadas finas que suben hacia la cara colgante; la Bisagra en el punto donde el pliegue casi toca el suelo, con una escalera hacia arriba | Montañas nevadas genéricas |
-| Islas Teñidas | Islas volcánicas negras en un mar rojo y dorado, como si sangrara; una silueta de cráneo divino semihundido | Dragones dibujados volando |
-| Imperio de las Murallas | Campo dividido en cuadros perfectos por murallas; ríos canalizados en líneas rectas; Corvendal como siete anillos concéntricos | Castillos de cuento |
-| Merced | Ciudad portuaria densa en la boca del río Hebra, con muchos barcos | |
-| Lago de Ayer | Lago quieto con un cielo dibujado dentro que no coincide con el del mapa (otra hora, otra luna); torre en una isla | |
-| La Columna | Espinazo visible de norte a sur: vértebras blancas, costillas que bajan hacia los valles, una cuenca de ojo vacía | Cordillera común marrón |
-| El Tuétano | Bocas de mina en los huesos, luces amarillas dentro | |
-| Valdemora | Valle cubierto de niebla gris, con un borde de puntadas mal hechas alrededor (es un zurcido); Castro Mora asomando | Murciélagos, lunas rojas |
-| Tierras Raídas | Zona descolorida, trama de la tela visible como si estuviera gastada; ruinas que se repiten iguales | Desierto de arena |
-| La Quemadura | Mancha negra con la forma de una plancha apoyada; vetas rojas de fuego lento; Brasaviva en el centro | Dunas, palmeras |
-| El Mediodía | Campos amarillos ordenados en rayos que apuntan a Lumbre; catedral brillante | |
-| La Felpa | Bosque de copas redondas y blandas, morado oscuro y verde, sin claros; textura de terciopelo | Árboles icono repetidos |
-| Las Marañas | Lianas que bajan desde los hilos cortados del Borde y se enredan sobre ríos negros; una pirámide sin entrada | Selva genérica |
-| Las Hilachas | Islas cada vez más finas, hebras celestes que las unen, las últimas islas hechas solo de hilo | |
-| El Borde | Corte irregular, hilos colgando, pueblos de cuerdas (Colgadero) en el acantilado | Agua en el vacío |
-| Las Puntadas | Cordillera recta del sur, como una costura con puntadas regulares | |
+| El Dobladillo | Penumbra bajo el pliegue; escarcha; cascadas finas que suben hacia la cara colgante; la Bisagra donde el pliegue casi toca el suelo, con una escalera de luz hacia arriba | Montañas nevadas genéricas |
+| Islas Teñidas | Islas volcánicas negras en un mar rojo y dorado, como si sangrara; un cráneo divino semihundido | Dragones volando |
+| Imperio de las Murallas | Campo dividido en cuadros perfectos por murallas con luces; canales rectos; Corvendal como siete anillos concéntricos iluminados | Castillos de cuento |
+| Merced | Ciudad portuaria densa y muy iluminada en la boca del río Hebra, con barcos | |
+| Lago de Ayer | Lago negro y quieto con un cielo distinto reflejado (otra hora, otra luna); torre en una isla | |
+| La Columna | Espinazo de norte a sur: vértebras de hueso, costillas que bajan a los valles, una cuenca de ojo vacía | Cordillera marrón común |
+| El Tuétano | Bocas de mina en los huesos, luz ámbar adentro | |
+| Valdemora | Valle de niebla con un borde de puntadas mal hechas alrededor (es un zurcido); Castro Mora asomando | Murciélagos, lunas rojas |
+| Tierras Raídas | Zona sin color donde la grilla se transparenta; ruinas que se repiten iguales | Desierto de arena |
+| La Quemadura | Mancha negra con forma de plancha apoyada; vetas incandescentes; Brasaviva en el centro | Dunas, palmeras |
+| El Mediodía | Campos dorados en rayos que apuntan a Lumbre; catedral muy brillante | |
+| La Felpa | Copas redondas y blandas como terciopelo, sin claros; puntos de bioluminiscencia | Árboles repetidos como iconos |
+| Las Marañas | Lianas de luz que bajan de los hilos cortados del Borde y se enredan sobre ríos negros; una pirámide sin entrada | Selva genérica |
+| Las Hilachas | Islas cada vez más finas, hebras rosas que las unen, las últimas islas hechas solo de hilo | |
+| El Borde | Corte irregular, cables de neón colgando, pueblos de cuerdas iluminados (Colgadero) en el acantilado | Agua en el vacío |
+| Las Puntadas | Cordillera recta del sur, con puntadas de luz regulares | |
 
-## 6. Estilo
+## 6. Lista de control para aprobarlo
 
-- Pixel art de la época: sin antialiasing, sin degradados suaves, sin brillos ni desenfoques. Bordes duros. Contornos de costa de 1 píxel negro.
-- Referencias de época: los mapas de los manuales y cajas de juegos de rol de computadora de mediados de los 80's,
-  y los mapas impresos en tela que traían algunas de esas cajas.
-- No usar textura de pergamino: el mapa es una tela, no un papel.
-- Sin monstruos marinos ni ilustraciones decorativas genéricas de mapa fantástico.
-
-## 7. Lista de control para aprobarlo
-
-- [ ] 1280 × 800, PNG, solo colores de la paleta, sin texto ni firma.
+- [ ] 2560 × 1600, PNG, sin texto ni firma.
+- [ ] Se reconoce el estilo neo ochentas (noche, neón, cromo, grano) sin caer en palmeras, autos o soles en cada rincón.
 - [ ] Los cuatro bordes se reconocen sin explicación.
 - [ ] La Columna se lee como un esqueleto.
-- [ ] Las 10 ciudades están en sus posiciones y se pueden marcar.
-- [ ] Se nota la tela en la textura al mirar de cerca.
+- [ ] Las 10 ciudades están en sus posiciones y se ven como puntos de luz.
 
-## 8. Instrucción para generadores de imágenes (en inglés, que funciona mejor)
+## 7. Instrucción para generadores de imágenes (en inglés, que funciona mejor)
 
-Usar el boceto `mapa-boceto.png` como imagen de referencia de composición, si la herramienta lo permite.
+Usar `mapa-boceto.png` como imagen de referencia de composición, si la herramienta lo permite. Puede hacer falta generar por partes
+(el continente, el pliegue del norte, el Borde) y unir.
 
-> Top-down fantasy world map in 1980s EGA pixel art style, strict 16-color EGA palette, hard pixels, ordered dithering, no anti-aliasing,
-> no text, no labels. The continent is a piece of woven cloth seen from above, subtle woven texture in the dithering. West edge: beyond the sea,
-> a perfectly straight glowing band of tightly woven threads on the horizon. North edge: the land curls upward and folds back over itself,
-> the underside of the cloth hangs upside down above the northern lands, darker inverted colors, casting shadow over a frosty twilight region,
-> thin waterfalls flowing upward into the fold. East edge: the land ends in a ragged torn edge with cut threads hanging over an empty grey void
-> with no reflections. South edge: the coast frays into smaller and smaller islands connected by thin cyan threads, the last islands made only of thread.
-> A long north-south mountain range shaped like a giant's skeleton spine with white vertebrae and ribs. A perfectly straight seam-like mountain range
-> across the south. A forest like dark purple velvet in the southwest. A black burn mark shaped like a clothing iron with red fire veins in the southeast-center.
-> A grey colorless worn steppe in the east-center. A misty grey valley with badly stitched edges in the northeast. Volcanic black islands in a blood-red
-> and gold sea in the northwest. Square fields divided by walls and straight canals in the west-center, a city of seven concentric rings.
-> A still lake with a different sky reflected in it. A jungle of tangled thread-like vines in the southeast. Decorative woven border frame with a
-> weaving shuttle in each corner, a patched moon with a silver scar in the top right corner over the void, a spindle with four threads as a compass rose
-> in the bottom left. 16:10 aspect ratio.
+> Top-down fantasy world map at night, 1980s retro-futuristic synthwave aesthetic, dark fantasy, airbrushed painting, deep indigo and black,
+> neon cyan perspective grid faintly visible over the sea like woven warp and weft threads, no text, no labels, no watermark.
+> The continent is a piece of woven cloth seen from above. West: beyond the sea, a straight vertical band of glowing cyan and white threads.
+> North: the land curls upward and folds back over itself, the underside of the cloth hangs upside down above the northern lands in dark violet,
+> casting shadow over a frosty region with neon auroras and thin waterfalls flowing upward. East: the land ends in a ragged torn edge, cut threads
+> hang like glowing magenta neon cables into a black void with a grid fading downward. South: the coast frays into smaller islands linked by glowing
+> pink threads, the last islands made only of light threads. A long north-south mountain range shaped like a giant's skeleton spine with bone vertebrae
+> and ribs. A perfectly straight seam-like mountain range across the south with glowing stitches. A velvet-like dark purple and green forest with
+> bioluminescent dots in the southwest. A black burn mark shaped like a clothing iron with glowing orange veins east of center. A colorless worn steppe
+> where the cyan grid shows through. A misty valley with badly stitched edges in the northeast. Black volcanic islands in a blood-red and gold sea in the northwest.
+> Square fields divided by lit walls and straight canals, a city of seven glowing concentric rings. Cities as warm amber points of light.
+> A big patched moon with a shining chrome scar in the top right over the void, a chrome spindle compass with four neon threads in the bottom left,
+> thin neon frame. Subtle VHS grain, slight chromatic aberration. 16:10.

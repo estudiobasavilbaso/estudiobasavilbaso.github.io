@@ -84,7 +84,7 @@ Cada héroe que termina, muere o se retira entra al Salón con:
 Ejemplos: "Lo vio venir" (morir después de ignorar tres advertencias), "El huésped sagrado" (morir por romper la ley de Haldor),
 "Dejó buena impresión" (que el villano mencione tu muerte en la campaña siguiente).
 
-Cada trofeo tiene nombre, una línea de texto, una pequeña ilustración pixel art (se puede reusar por categoría) y rareza
+Cada trofeo tiene nombre, una línea de texto, una insignia ilustrada al estilo de un parche o emblema cromado (se puede reusar por categoría) y rareza
 (común, raro, épico, legendario) según el porcentaje de jugadores que lo consigan.
 
 ## 5. Vínculos: amor, amistad, rivalidad
