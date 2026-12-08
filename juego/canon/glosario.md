@@ -63,6 +63,11 @@ Ríos, mares y rutas: Calzada Imperial · Mar Bajo el Pliegue · Mar de las Hila
 Otros: Zurcido (lugar mal remendado por donde se ve o se cae al Revés)
 Descartados por genéricos (no usar): Invernia, Hielhorn, Fauces, Solanthe, Ilvanor, Ocumbra, Ashkara, Hondaroca, Lago Espejo, Mar Gris
 
+## Personajes
+
+- **Ilario Vant**: Señor de la Demora, *el Novio*; villano de Valdemora, ex caballero de la Tijera Silenciosa. `campanas/gotica/villano-boceto`
+- **Liria Vant**: esposa de Ilario; duerme en Castro Mora y despierta una noche por año. `campanas/gotica/villano-boceto`
+
 ## Reservados (nombres en uso en el plan, sin desarrollar)
 
 Crónicas de Urdamar (título provisorio) · Hilandero (clase propuesta) · Salón de los Héroes · Modo Leyenda · Modo Crónica ·
