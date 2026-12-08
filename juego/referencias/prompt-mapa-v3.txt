@@ -1,0 +1,42 @@
+PROMPT COMPLETO (v3)
+
+A hand-painted fantasy world map seen from above at night, in the style of a 1980s dark fantasy film poster and an airbrushed 1980s fantasy paperback cover. Old-world, magical and nostalgic, not futuristic. The whole map is painted on a large piece of dark woven cloth; the fabric weave is visible at the edges and in worn areas. No text, no labels, no letters anywhere.
+
+LIGHT AND COLOR: night scene. The land lies mostly in deep shadow, lit by cold pale moonlight from the right and by a magenta and orange sunset rim light from the left. Strong contrast and a limited palette: deep indigo, violet and magenta dominate; warm amber and orange appear only as small accents (city lights, embers, the sunset). Coastlines are dark and natural, with no golden outlines. Soft film grain. Clear visual hierarchy: the giant skeleton spine in the center and the fold in the north are the focal points; the rest has less detail.
+
+COMPOSITION: wide horizontal map. The continent fills about three quarters of the width, slightly right of center. A dark sea on the left. A black misty void on the right. The northern fold occupies the top strip; the fraying islands occupy the bottom strip.
+
+THE FOUR EDGES OF THE WORLD (the edges of a cloth):
+West: a dark sea; at the far left edge of the image the world ends in a perfectly straight vertical edge of tightly woven fabric, like the finished selvage of a cloth, a pale band running from top to bottom with a faint woven pattern. A striped 1980s sunset sits low over the western sea, its reflection in the water.
+North: the land curls upward and folds back over itself like the hem of a giant garment. The underside of the cloth hangs upside down above the northern lands, dark violet, casting a long shadow over a frosty twilight region with faint green and violet auroras. Thin waterfalls flow upward into the fold. Where the fold almost touches the ground, a small city with a long stairway climbing up into the hanging underside.
+East: the land ends in a ragged torn edge. Loose cut threads hang down into a black misty void with no bottom. Tiny villages of ropes and rope bridges with lanterns cling to the torn cliff.
+South: the coast frays into smaller and smaller islands, shaped like loose patches of cloth, linked by fine threads that catch the light; the last islands are only tangles of thread. A busy harbor town on the largest island.
+
+REGIONS, FROM NORTHWEST TO SOUTHEAST:
+Northwest, in the sea: black volcanic islands in a blood-red and gold sea, as if the sea were bleeding; a half-sunken giant skull among the islands.
+West-center: a flat land of perfectly square fields divided by stone walls and straight canals; its capital is a walled city of seven concentric rings.
+West coast, at the mouth of a river: a large crowded port city with many ships and warm lit windows, facing the woven edge of the world.
+Center-west: a still black lake that reflects a different sky, with other stars and another moon, and a lonely tower on an island.
+Center, running from the northern fold to the south: a huge mountain range shaped like the skeleton spine of a dead giant, bone-white vertebrae as peaks and ribs descending into the valleys, with an empty eye socket valley near the north. Small mine entrances glowing amber inside the bones.
+Northeast: a valley drowned in grey-violet mist, surrounded by an edge of badly stitched seams like a clumsy patch, a dark gothic castle barely visible in the fog.
+East-center: a faded, colorless steppe where the ground looks worn thin like old fabric and the weave shows through, with ruins that repeat identically.
+East of center, below the steppe: a black scorched burn mark on the land shaped like the imprint of a clothing iron, black glass with slow orange embers in the cracks, a city at its center.
+South-center: golden fields arranged in rays pointing to a city with a bright cathedral whose lights never go out.
+A river flows from the lake to the south through those fields.
+Southwest: a dense forest like dark purple and green velvet, soft rounded canopy with no clearings, tiny bioluminescent dots.
+Across the south, from west to east: a perfectly straight mountain range like a stitched seam, with regular stitches.
+Southeast: a jungle of tangled thread-like vines that grew from the cut threads of the eastern edge, over black rivers, with a pyramid that has no entrance.
+
+CITIES: small painted towns with warm lit windows, visible as points of warm light. Roads are faint painted paths, never glowing.
+
+DECORATION: top right, over the void, a huge pale moon crossed by a clearly stitched silver scar, like a wound sewn shut. Bottom left, a compass rose made of an old wooden spindle with four threads pointing to the four edges. An ornamental border embroidered with thread around the whole map.
+
+Aspect ratio 16:10, very high resolution.
+
+NEGATIVO
+
+futuristic, sci-fi, cyberpunk, neon grid, grid lines, circuit board, glowing network lines, glowing roads, golden outlines, glowing coastlines, hologram, chrome, technology, digital interface, Tron, laser, text, letters, labels, words, watermark, signature, pixel art, flat vector, oversaturated, cluttered
+
+PROMPT CORTO (Midjourney)
+
+hand-painted fantasy world map at night seen from above, painted on dark woven cloth, 1980s dark fantasy film poster, airbrushed 80s paperback cover, deep indigo violet magenta palette with small amber accents, moonlight from right, magenta sunset rim light from left, west edge a straight woven selvage band, striped 80s sunset over western sea, north edge folds over itself like a giant hem with violet underside, auroras and upward waterfalls, east edge torn with threads hanging into black void, south coast fraying into patch-like islands linked by threads, central mountains as a giant skeleton spine, red sea with volcanic islands and sunken skull, walled city of seven rings, large port city, black lake with lone tower, misty valley with gothic castle, worn colorless steppe with repeating ruins, black burn mark shaped like an iron with embers, golden fields in rays toward a cathedral, purple velvet forest, straight seam-like mountain range, jungle of thread vines, moon with stitched silver scar, wooden spindle compass, film grain, no text --ar 16:10 --no sci-fi, neon, grid, glowing lines, golden outlines, chrome, text
