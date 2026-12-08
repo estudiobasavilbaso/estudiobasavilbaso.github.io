@@ -1,0 +1,64 @@
+# Glosario de Urdamar
+
+Un nombre propio por línea: qué es y en qué archivo está desarrollado. Antes de crear un nombre nuevo, buscarlo acá.
+Cada nombre nuevo que entra al canon se agrega acá en la misma sesión, en orden alfabético.
+
+## Cosmos y conceptos
+
+- **Borde, el**: costa este rota en el Desgarro; acantilado de hilos sobre el Mar sin Fondo. `mapa`
+- **Cuatro Tinas, las**: planos elementales (Brasa, Sal, Barro, Viento). `00-urdamar`
+- **Desgarro, el**: guerra entre dioses que rompió la tela; un tercio del mundo cayó al Mar sin Fondo. `00-urdamar`
+- **Devanadera, la**: plano donde esperan las almas antes de reusarse; borra recuerdos. `00-urdamar`
+- **Forro, el**: mundo subterráneo, cara interna de la tela. `mapa`
+- **Hueco**: persona nacida sin hebra, sin sombra y sin sueños. `00-urdamar`
+- **Ley del Hilo**: "nada se teje sin destejer otra cosa". `00-urdamar`
+- **Luna Remendada**: luna con cicatriz plateada, cosida en el Remiendo. `00-urdamar`, `mapa`
+- **Madeja, la**: el ovillo (semiplano) más grande conocido; megadungeon del mago loco. `00-urdamar`
+- **Mar sin Fondo**: caos primordial bajo la tela; hogar de los deshilachados. `00-urdamar`
+- **Nudos, los**: plano infernal de contratos; obra de Kesh. `00-urdamar`, `panteon`
+- **Orla, la**: borde deshilachado del mundo; plano feérico. `00-urdamar`
+- **Ovillo**: semiplano. `00-urdamar`
+- **Patrón, el**: diseño completo de la tela, soñado por Oneira; tiene un final. `panteon`
+- **Puntadas, las**: cordilleras rectas del Remiendo. `mapa`
+- **Raído / zona raída**: lugar o persona gastados por la escasez de hilo. `00-urdamar`
+- **Remiendo, el**: costura del mundo tras el Desgarro; origen del calendario (1047 d. R. = presente). `00-urdamar`
+- **Revés, el**: cara de atrás de la tela; plano de sombras y arrepentimientos. `00-urdamar`
+- **Telar, el**: plano de los dioses mayores. `00-urdamar`
+- **Trama, la**: el mundo material. `00-urdamar`
+- **Urdamar**: el mundo. `00-urdamar`
+- **Urdimbre, la**: plano astral de hilos verticales; se navega hacia otras telas. `00-urdamar`
+- **Vastela**: el continente conocido. `mapa`
+
+Criaturas por plano: *anudadores* (diablos), *deshilachados* (demonios), *lanzaderas* (celestiales), *colgantes* (gente del Borde).
+
+## Dioses
+
+Tejedores: **Auren** (Lanzadera), **Brannoc** (Batán), **Ilvane** (Tintorera), **Kesh** (Nudo), **Morvath** (el Que Corta),
+**Oneira** (la que Sueña el Patrón), **Vael** (Hebra Suelta). `panteon`
+Hilados: **Ashkel**, **Ciria**, **Dunmar**, **Grisna**, **Haldor**, **Maren**, **Nocthea**, **Orrun**, **Pell**, **Saelith**, **Temera**, **Varn**. `panteon`
+Deshilados: **Azhurak**, **Destejedora (Nhul)**, **Hilandera** (Madre Sin Nombre), **Kael-Morro**, **Ombrael**, **Ur-Thaal**. `panteon`
+
+## Instituciones religiosas (`religion`)
+
+Academia de la Torre Lenta (Oneira) · Brasas (Ashkel) · Casa de los Tres Colores (Ilvane) · Caminantes (Vael) ·
+Claustro de los Nueve · Cofradía del Hilo Suelto · Cobradores · Concilio Gris · Conservatorio de la Voz (Ciria) ·
+Cortadores (Morvath) · Culto Cívico (Varn) · Desatadores (herejía) · Elegidoras (Grisna) · Forja (Brannoc) ·
+Guardadores (herejía) · Habitados (Kael-Morro) · Hermandad de las Mareas (Maren) · Hermanas del Alba ·
+Hijos de la Madre Sin Nombre · Hospicios de la Misericordia (Saelith) · Iglesia del Mediodía (Auren) ·
+Lectores del Final (herejía) · Logias de caza (Dunmar) · Mesa Servida (Azhurak) · Monasterios de la Memoria (Temera) ·
+Notaría (Kesh) · Obediencia (Ombrael) · Olvidadores · Orden de la Lanzadera Ardiente · Penitentes del Primer Día ·
+Primer Martillo · Silencio (Destejedora) · Sin Muro · Sol Vivo (pontífice) · Soñadores · Testigos · Tijera Silenciosa ·
+Tintoreros Negros · Tribunal de Ceniza (Orrun) · Umbrales Cerrados · Verdes Hondos · Viudas de Hierro ·
+Voz Sin Dueño · Yunques Rotos · Batidos · Cardenales del Cenit
+
+## Lugares (`mapa`)
+
+Regiones: Ashkara · Borde · Columna · Fauces · Forro · Hilachas · Hondaroca · Ilvanor · Imperio de las Murallas · Invernia ·
+Lago Espejo · Ocumbra · República de Merced · Solanthe · Tierras Raídas · Valdemora
+Ciudades: Brasaviva · Castro Mora · Colgadero · Corvendal · Hielhorn · Hondaroca Mayor · Lumbre · Merced · Puerto Ahogo · Torre Lenta
+Ríos, mares y rutas: Calzada Imperial · Mar de las Hilachas · Mar de Maren · Mar Gris · Paso de la Costilla · Río Hebra · Río Lento
+
+## Reservados (nombres en uso en el plan, sin desarrollar)
+
+Crónicas de Urdamar (título provisorio) · Hilandero (clase propuesta) · Salón de los Héroes · Modo Leyenda · Modo Crónica ·
+especies propuestas: hilvanados, raídos, mareños, lanzaderos caídos, orleños, huecos redimidos.

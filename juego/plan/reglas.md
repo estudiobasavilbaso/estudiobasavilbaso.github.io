@@ -16,7 +16,8 @@ Estas reglas mandan sobre cualquier sesión. Si una sesión nueva retoma el trab
 ## 2. Canon
 
 - El canon vive en `canon/`. `canon/INDICE.md` lista cada archivo y lo que contiene.
-- Antes de inventar un nombre, lugar, dios o hecho histórico, buscarlo en `canon/` (grep). Nada se contradice.
+- Antes de inventar un nombre, lugar, dios o hecho histórico, buscarlo en `canon/glosario.md` y en `canon/` (grep). Nada se contradice.
+- Todo nombre propio nuevo se agrega al glosario en la misma sesión. Al cerrar cada fase, regenerar el libro compilado.
 - Todo hecho nuevo que una campaña establezca y que afecte al mundo se registra en el archivo de canon que corresponda.
 - Las verdades del mundo tienen niveles (ver `canon/00-urdamar.md`): ninguna campaña revela un nivel
   más alto que el que le toca según el plan.
