@@ -63,8 +63,17 @@ Ríos, mares y rutas: Calzada Imperial · Mar Bajo el Pliegue · Mar de las Hila
 Otros: Zurcido (lugar mal remendado por donde se ve o se cae al Revés)
 Descartados por genéricos (no usar): Invernia, Hielhorn, Fauces, Solanthe, Ilvanor, Ocumbra, Ashkara, Hondaroca, Lago Espejo, Mar Gris
 
+## Historia (`historia`)
+
+Eras: Primer Tejido · Edad de las Pesas · Edad del Hilo Largo · Desgarro · Remiendo (año 0) · Años Cosidos (0–120) ·
+Era de los Templos (120–410) · Ascenso del Imperio (410–702) · Era de las Grietas (702–1031)
+Hechos: Colegio del Cenit (elige al Sol Vivo) · Noche Sin Sueño (1046) · Pacto del Cenit (640) · Paz de los Escudos Bajos (560) ·
+Revolución de la Quemadura (1031) · Tratado de la Moneda (488)
+Otros: *hilado* (escritura élfica antigua, letras tejidas)
+
 ## Personajes
 
+- **Aldo Corve**: fundador del Imperio de las Murallas (412 d. R.). `historia`
 - **Ilario Vant**: Señor de la Demora, *el Novio*; villano de Valdemora, ex caballero de la Tijera Silenciosa. `campanas/gotica/villano-boceto`
 - **Liria Vant**: esposa de Ilario; duerme en Castro Mora y despierta una noche por año. `campanas/gotica/villano-boceto`
 
