@@ -89,3 +89,15 @@ Paleta de `direccion-de-arte.md`. Asignación:
 ## 7. Instrucción para generadores de imágenes (versión 2, retro y no futurista)
 
 Ver el texto vigente en el chat del 8/12/2026 y en `../referencias/prompt-mapa-v2.txt`.
+
+## 8. Estado de los intentos
+
+| Intento | Archivo | Resultado |
+|---|---|---|
+| 1 | `../referencias/mapa-intento-01.png` | Rechazado: futurista (grilla, circuitos, cromo) |
+| 2 | `../referencias/mapa-intento-02.png` | Retro, pero genérico y dorado; sin jerarquía |
+| 3 | `../referencias/mapa-intento-03.png` | Mejor contraste y clima; candidato a mapa provisorio |
+
+Correcciones pendientes para el mapa final (ilustrador): el Orillo al oeste no aparece; la Luna perdió la cicatriz cosida
+(la del intento 2 es la buena); falta Merced como gran puerto en la costa oeste; sobran los contornos dorados de las costas;
+el Mediodía necesita sus campos en rayos y la catedral brillante.
