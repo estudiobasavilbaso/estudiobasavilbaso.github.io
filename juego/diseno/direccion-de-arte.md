@@ -105,3 +105,11 @@ Negativo: `futuristic, sci-fi, cyberpunk, neon grid, circuit board, glowing netw
 
 Para que todas las imágenes se vean de la misma familia: usar siempre la misma herramienta y, si la permite, una imagen de referencia de estilo
 (la primera que apruebes se convierte en la referencia de todas las demás).
+
+## 9. Imagen de referencia de estilo
+
+**Referencia 1 (aprobada como base, 8/12/2026)**: `../campanas/gotica/img/gotica-pnj-01.jpg`, retrato de Ilario Vant.
+Lo que fija: pintura de tapa de fantasía de los 80's, cielo rojo y violeta, luna con cicatriz cosida, niebla, contraluz, nada futurista.
+Para las imágenes siguientes: adjuntarla como referencia de estilo en el generador.
+Retoques pendientes de esta imagen: la arena del reloj debe caer hacia arriba; el anillo debe verse cosido con hilo de plata;
+la expresión puede ser más de duelo y menos de galán; hombreras menos puntiagudas.
