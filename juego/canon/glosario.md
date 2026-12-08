@@ -84,8 +84,20 @@ Anfitrión, el (nombre enano de Ur-Thaal) · anudado (escritura de cuerdas de la
 habla de manos (idioma de señas élfico) · ley de Haldor (hospitalidad de tres días) · "pagar la hebra" · "hebra ajena"
 Fiestas: Fiesta de los Retazos · Mediodía Largo · Noche del Corte · Noche Sin Sueño · Primera Pregunta · Sorteo de Maren · Vigilia de Temera
 
+## Facciones (`facciones`)
+
+Ceniza Blanca · Claustro Oculto · Compañía del Tercio · Hijos de la Madre Sin Nombre · Lectores del Final · Mesa Servida · Obediencia ·
+Susurradores (mercado nocturno de Nocthea; cada ciudad tiene una Tasadora) · Tijera Silenciosa · Voz Sin Dueño · Zurcidores
+
 ## Personajes
 
+- **Abdón el Ciego**: hereje del Borde, cerca de la verdad de nivel 4. `facciones`
+- **Anfitriona, la**: líder enmascarada de la Mesa Servida. `facciones`
+- **Ciro Melodía**: orador a sueldo, líder de la Voz Sin Dueño. `facciones`
+- **Doria Alquino**: maga expulsada de la Torre Lenta, líder de los Zurcidores. `facciones`
+- **Ione Calvo**: Hermana Mayor de la Tijera Silenciosa; ex compañera de armas de Ilario Vant. `facciones`
+- **Iria de la Cuerda Larga**: capitana colgante de la Compañía del Tercio. `facciones`
+- **Tizón Alvar**: líder de la Ceniza Blanca. `facciones`
 - **Aldo Corve**: fundador del Imperio de las Murallas (412 d. R.). `historia`
 - **Casiano III**: Sol Vivo desde 1040, 31 años, orador; en secreto, un hueco. `naciones`
 - **Elegidora Tervina**: sacerdotisa de Grisna del Dobladillo, 70 años. `naciones`

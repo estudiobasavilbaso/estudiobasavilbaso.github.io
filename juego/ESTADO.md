@@ -1,18 +1,18 @@
 # Estado del proyecto
 
-Última actualización: 8/12/2026, sesiones 1 a 11.
+Última actualización: 8/12/2026, sesiones 1 a 13.
 
 ## Hecho
 - Plan maestro (`PLAN-JUEGO.md`), modelo librojuego, 80 sesiones.
 - Reglas de trabajo (`plan/reglas.md`), doctrina de villanos (`diseno/villanos.md`).
 - Sistemas de juego (`diseno/sistemas-de-juego.md`): muerte permanente, Modo Leyenda y Modo Crónica,
   héroes mortales en una Crónica del mundo, héroes caídos que vuelven como villanos, Salón de los Héroes, trofeos, vínculos y romances.
-- Canon: Urdamar, panteón (aprobados por el autor el 8/12/2026), religión, mapa de Vastela con boceto, historia (sesión 8), naciones (sesiones 9 y 10), culturas (sesión 11).
+- Canon: Urdamar, panteón (aprobados por el autor el 8/12/2026), religión, mapa de Vastela con boceto, historia (sesión 8), naciones (sesiones 9 y 10), culturas (sesión 11), facciones e intrigas (sesiones 12 y 13).
 
 ## Siguiente
 - CP2 cumplido: mapa provisorio (`referencias/mapa-intento-04.jpg`) y referencia de estilo (`campanas/gotica/img/gotica-pnj-01.jpg`).
 - Regiones renombradas el 8/12 para evitar nombres genéricos; la geografía sigue los cuatro bordes de una tela.
-- Sesiones 12 y 13: facciones e intrigas (sociedades secretas, conspiraciones con relojes, red de secretos).
+- Sesiones 14 a 16: reglas. Primero especies propias (16, con linajes), después subclases propias (4 por clase, 7 dominios de clérigo) y la clase Hilandero.
 
 ## Pendiente del autor
 - Mapa final con ilustrador, más adelante (brief y referencias listos).
