@@ -89,6 +89,11 @@ Fiestas: Fiesta de los Retazos · Mediodía Largo · Noche del Corte · Noche Si
 Ceniza Blanca · Claustro Oculto · Compañía del Tercio · Hijos de la Madre Sin Nombre · Lectores del Final · Mesa Servida · Obediencia ·
 Susurradores (mercado nocturno de Nocthea; cada ciudad tiene una Tasadora) · Tijera Silenciosa · Voz Sin Dueño · Zurcidores
 
+## Especies propias (`especies`)
+
+Antípodas · Brasados · Devueltos · Hilvanados · Huecos cosidos · Lanzaderos caídos · Mareños · Medulares · Montaraces · Musgales ·
+Orleños · Plomados · Raídos · Revesinos · Tineos · Urdidoras
+
 ## Personajes
 
 - **Abdón el Ciego**: hereje del Borde, cerca de la verdad de nivel 4. `facciones`
@@ -116,4 +121,4 @@ Susurradores (mercado nocturno de Nocthea; cada ciudad tiene una Tasadora) · Ti
 ## Reservados (nombres en uso en el plan, sin desarrollar)
 
 Crónicas de Urdamar (título provisorio) · Hilandero (clase propuesta) · Salón de los Héroes · Modo Leyenda · Modo Crónica ·
-especies propuestas: hilvanados, raídos, mareños, lanzaderos caídos, orleños, huecos redimidos.
+
